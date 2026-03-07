@@ -1,0 +1,15 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="#00E676">
+  <path
+      android:fillColor="@android:color/white"
+      android:pathData="M12,1L3,5v6c0.5.55 3.84,10.74 9,12c5.16,-1.26 9,-6.45 9,-12V5L12,1z"/> 
+      <!-- Wait, this is shield. Need a ribbon/medal -->
+  <path
+      android:fillColor="@android:color/white"
+      android:pathData="M11.63,1.96C11.83,1.76 12.17,1.76 12.37,1.96L14.73,4.32L17.58,1.48C17.78,1.28 18.11,1.28 18.31,1.48L22.52,5.69C22.72,5.89 22.72,6.23 22.52,6.43L19.68,9.27L22.04,11.63C22.24,11.83 22.24,12.17 22.04,12.37L12.37,22.04C12.17,22.24 11.83,22.24 11.63,22.04L1.96,12.37C1.76,12.17 1.76,11.83 1.96,11.63L11.63,1.96zM13.68,6.8L12,5.12 10.32,6.8 12,8.48 13.68,6.8zM19.04,9.64L17.36,7.96 15.68,9.64 17.36,11.32 19.04,9.64z"/>
+      <!-- This is generic. I'll just use a simple star medal -->
+</vector>

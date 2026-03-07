@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="40dp"
+    android:height="40dp"
+    android:viewportWidth="40"
+    android:viewportHeight="40">
+    <!-- White rounded box -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M12,2h16c5.52,0 10,4.48 10,10v16c0,5.52 -4.48,10 -10,10H12c-5.52,0 -10,-4.48 -10,-10V12C2,6.48 6.48,2 12,2z"/>
+    <!-- Purple Sparkles -->
+    <path
+         android:fillColor="#651FFF"
+         android:pathData="M27.5,14l-1.5,3.5l-3.5,1.5l3.5,1.5l1.5,3.5l1.5,-3.5l3.5,-1.5l-3.5,-1.5z M16,14l-4,9l-9,4l9,4l4,9l4,-9l9,-4l-9,-4z"/>
+</vector>

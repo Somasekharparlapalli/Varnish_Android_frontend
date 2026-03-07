@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.Varnish" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Primary color -->
+        <item name="colorPrimary">#1976D2</item>
+
+        <!-- Status bar color -->
+        <item name="colorPrimaryDark">#0D47A1</item>
+
+        <!-- Accent color -->
+        <!-- Accent color -->
+        <item name="colorAccent">#03DAC5</item>
+
+    </style>
+
+</resources>

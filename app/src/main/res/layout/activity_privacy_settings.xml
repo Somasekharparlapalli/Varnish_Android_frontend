@@ -1,0 +1,640 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:fillViewport="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="40dp">
+
+        <!-- Header -->
+        <ImageView
+            android:id="@+id/btnBack"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="24dp"
+            android:src="@drawable/ic_arrow_back"
+            app:tint="#424242"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:text="@string/ps_title"
+            android:textColor="#212121"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toEndOf="@+id/btnBack"
+            app:layout_constraintTop_toTopOf="@+id/btnBack" />
+
+        <TextView
+            android:id="@+id/tvSubtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/ps_header_desc"
+            android:textColor="#757575"
+            android:textSize="14sp"
+            app:layout_constraintStart_toStartOf="@+id/tvTitle"
+            app:layout_constraintTop_toBottomOf="@+id/tvTitle" />
+
+        <View
+            android:id="@+id/divider"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="24dp"
+            android:background="#EEEEEE"
+            app:layout_constraintTop_toBottomOf="@+id/tvSubtitle" />
+
+        <!-- Info Card -->
+        <LinearLayout
+            android:id="@+id/cardInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="24dp"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_info_card_blue"
+            android:orientation="vertical"
+            android:padding="16dp"
+            app:layout_constraintTop_toBottomOf="@+id/divider">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="8dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/ic_shield_outline"
+                    app:tint="#2979FF"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="@string/ps_privacy_matters"
+                    android:textColor="#212121"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ps_privacy_desc"
+                android:textColor="#616161"
+                android:textSize="13sp"
+                android:layout_marginStart="28dp"/>
+        </LinearLayout>
+
+        <!-- Data Collection Section -->
+        <TextView
+            android:id="@+id/tvHeaderData"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:layout_marginHorizontal="24dp"
+            android:text="@string/ps_cat_data_collection"
+            android:textColor="#424242"
+            android:textSize="14sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/cardInfo" />
+
+        <!-- Row 1: Diagnostic Data Sharing -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/rowDiagnostic"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="24dp"
+            android:layout_marginTop="12dp"
+            android:padding="12dp"
+            android:background="@drawable/bg_card_border"
+            app:layout_constraintTop_toBottomOf="@+id/tvHeaderData">
+
+            <FrameLayout
+                android:id="@+id/iconContainerDiagnostic"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_blue_light_circle"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent">
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_database_blue"/>
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tvTitleDiagnostic"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="12dp"
+                android:text="@string/ps_diagnostic_data"
+                android:textColor="#424242"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toEndOf="@+id/iconContainerDiagnostic"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/switchDiagnostic"
+                app:layout_constraintBottom_toTopOf="@+id/tvDescDiagnostic"/>
+            
+            <TextView
+                android:id="@+id/tvDescDiagnostic"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="12dp"
+                android:text="@string/ps_diagnostic_desc"
+                android:textColor="#757575"
+                android:textSize="12sp"
+                app:layout_constraintStart_toEndOf="@+id/iconContainerDiagnostic"
+                app:layout_constraintTop_toBottomOf="@+id/tvTitleDiagnostic"
+                app:layout_constraintEnd_toStartOf="@+id/switchDiagnostic"
+                app:layout_constraintBottom_toBottomOf="parent"/>
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/switchDiagnostic"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                app:trackTint="@color/blue_primary"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"/>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- Row 2: Usage Analytics -->
+         <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/rowUsage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="24dp"
+            android:layout_marginTop="12dp"
+            android:padding="12dp"
+            android:background="@drawable/bg_card_border"
+            app:layout_constraintTop_toBottomOf="@+id/rowDiagnostic">
+
+             <FrameLayout
+                android:id="@+id/iconContainerUsage"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_purple_light_circle"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent">
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_visibility"
+                    app:tint="#D500F9"/>
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tvTitleUsage"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:text="@string/ps_usage_analytics"
+                android:textColor="#424242"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toEndOf="@+id/iconContainerUsage"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toTopOf="@+id/tvDescUsage"/>
+             <TextView
+                android:id="@+id/tvDescUsage"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:text="@string/ps_usage_desc"
+                android:textColor="#757575"
+                android:textSize="12sp"
+                app:layout_constraintStart_toEndOf="@+id/iconContainerUsage"
+                app:layout_constraintTop_toBottomOf="@+id/tvTitleUsage"
+                app:layout_constraintBottom_toBottomOf="parent"/>
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/switchUsage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                app:trackTint="#D500F9"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"/>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+         <!-- Row 3: Location Services -->
+         <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/rowLocation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="24dp"
+            android:layout_marginTop="12dp"
+            android:padding="12dp"
+            android:background="@drawable/bg_card_border"
+            app:layout_constraintTop_toBottomOf="@+id/rowUsage">
+
+             <FrameLayout
+                android:id="@+id/iconContainerLocation"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_green_light_circle"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                 app:layout_constraintBottom_toBottomOf="parent">
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_location_green"/>
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tvTitleLocation"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:text="@string/ps_location_services"
+                android:textColor="#424242"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toEndOf="@+id/iconContainerLocation"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toTopOf="@+id/tvDescLocation"/>
+             <TextView
+                android:id="@+id/tvDescLocation"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:text="@string/ps_location_desc"
+                android:textColor="#757575"
+                android:textSize="12sp"
+                app:layout_constraintStart_toEndOf="@+id/iconContainerLocation"
+                app:layout_constraintTop_toBottomOf="@+id/tvTitleLocation"
+                app:layout_constraintBottom_toBottomOf="parent"/>
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/switchLocation"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="false"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"/>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- Personalization Section -->
+        <TextView
+            android:id="@+id/tvHeaderPersonalization"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:layout_marginHorizontal="24dp"
+            android:text="@string/ps_cat_personalization"
+            android:textColor="#424242"
+            android:textSize="14sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/rowLocation" />
+
+        <!-- Row 4: Personalized Recs -->
+         <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/rowRecs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="24dp"
+            android:layout_marginTop="12dp"
+            android:padding="12dp"
+            android:background="@drawable/bg_card_border"
+            app:layout_constraintTop_toBottomOf="@+id/tvHeaderPersonalization">
+
+             <FrameLayout
+                android:id="@+id/iconContainerRecs"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_blue_light_circle"
+                app:tint="#536DFE"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                 app:layout_constraintBottom_toBottomOf="parent">
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_shield_outline"
+                    app:tint="#536DFE"/> <!-- Indigo/Blue -->
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tvTitleRecs"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                 android:layout_marginEnd="8dp"
+                android:text="@string/ps_personalized_recs"
+                android:textColor="#424242"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toEndOf="@+id/iconContainerRecs"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/switchRecs"
+                app:layout_constraintBottom_toTopOf="@+id/tvDescRecs"/>
+             <TextView
+                android:id="@+id/tvDescRecs"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                 android:layout_marginEnd="8dp"
+                android:text="@string/ps_recs_desc"
+                android:textColor="#757575"
+                android:textSize="12sp"
+                app:layout_constraintStart_toEndOf="@+id/iconContainerRecs"
+                app:layout_constraintTop_toBottomOf="@+id/tvTitleRecs"
+                app:layout_constraintEnd_toStartOf="@+id/switchRecs"
+                app:layout_constraintBottom_toBottomOf="parent"/>
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/switchRecs"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                app:trackTint="#536DFE"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"/>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- Row 5: Marketing -->
+         <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/rowMarketing"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="24dp"
+            android:layout_marginTop="12dp"
+            android:padding="12dp"
+            android:background="@drawable/bg_card_border"
+            app:layout_constraintTop_toBottomOf="@+id/rowRecs">
+
+             <FrameLayout
+                android:id="@+id/iconContainerMarketing"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_orange_light_circle"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                 app:layout_constraintBottom_toBottomOf="parent">
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_notifications"
+                    app:tint="#FF6D00"/>
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tvTitleMarketing"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:text="@string/ps_marketing"
+                android:textColor="#424242"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toEndOf="@+id/iconContainerMarketing"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toTopOf="@+id/tvDescMarketing"/>
+             <TextView
+                android:id="@+id/tvDescMarketing"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:text="@string/ps_marketing_desc"
+                android:textColor="#757575"
+                android:textSize="12sp"
+                app:layout_constraintStart_toEndOf="@+id/iconContainerMarketing"
+                app:layout_constraintTop_toBottomOf="@+id/tvTitleMarketing"
+                app:layout_constraintBottom_toBottomOf="parent"/>
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/switchMarketing"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                app:trackTint="#FF6D00"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"/>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+        
+        <!-- Row 6: Third-party -->
+         <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/rowThirdParty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="24dp"
+            android:layout_marginTop="12dp"
+            android:padding="12dp"
+            android:background="@drawable/bg_card_border"
+            app:layout_constraintTop_toBottomOf="@+id/rowMarketing">
+
+             <FrameLayout
+                android:id="@+id/iconContainerThirdParty"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_red_light_circle"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                 app:layout_constraintBottom_toBottomOf="parent">
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_share_red"/>
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tvTitleThirdParty"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:text="@string/ps_third_party"
+                android:textColor="#424242"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toEndOf="@+id/iconContainerThirdParty"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toTopOf="@+id/tvDescThirdParty"/>
+             <TextView
+                android:id="@+id/tvDescThirdParty"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:text="@string/ps_third_party_desc"
+                android:textColor="#757575"
+                android:textSize="12sp"
+                app:layout_constraintStart_toEndOf="@+id/iconContainerThirdParty"
+                app:layout_constraintTop_toBottomOf="@+id/tvTitleThirdParty"
+                app:layout_constraintBottom_toBottomOf="parent"/>
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/switchThirdParty"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="false"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"/>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- Data Management Section -->
+        <TextView
+            android:id="@+id/tvHeaderDataMgmt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:layout_marginHorizontal="24dp"
+            android:text="@string/ps_cat_data_mgmt"
+            android:textColor="#424242"
+            android:textSize="14sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/rowThirdParty" />
+
+         <!-- Row 7: Export Data -->
+         <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/rowExport"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="24dp"
+            android:layout_marginTop="12dp"
+            android:padding="12dp"
+            android:background="@drawable/bg_card_border"
+            app:layout_constraintTop_toBottomOf="@+id/tvHeaderDataMgmt">
+
+             <FrameLayout
+                android:id="@+id/iconContainerExport"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_blue_light_circle"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                 app:layout_constraintBottom_toBottomOf="parent">
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_database_blue"/>
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tvTitleExport"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:text="@string/ps_export_data"
+                android:textColor="#424242"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toEndOf="@+id/iconContainerExport"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toTopOf="@+id/tvDescExport"/>
+             <TextView
+                android:id="@+id/tvDescExport"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:text="@string/ps_export_desc"
+                android:textColor="#757575"
+                android:textSize="12sp"
+                app:layout_constraintStart_toEndOf="@+id/iconContainerExport"
+                app:layout_constraintTop_toBottomOf="@+id/tvTitleExport"
+                app:layout_constraintBottom_toBottomOf="parent"/>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+         <!-- Row 8: Delete Data -->
+         <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/rowDelete"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="24dp"
+            android:layout_marginTop="12dp"
+            android:padding="12dp"
+            android:background="@drawable/bg_risk_severe_card"
+            android:backgroundTint="#FFEBEE"
+            app:layout_constraintTop_toBottomOf="@+id/rowExport">
+
+             <FrameLayout
+                android:id="@+id/iconContainerDelete"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_red_light_circle"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                 app:layout_constraintBottom_toBottomOf="parent">
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_delete_red"/>
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tvTitleDelete"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:text="@string/ps_delete_data"
+                android:textColor="#D32F2F"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toEndOf="@+id/iconContainerDelete"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toTopOf="@+id/tvDescDelete"/>
+             <TextView
+                android:id="@+id/tvDescDelete"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:text="@string/ps_delete_desc"
+                android:textColor="#D32F2F"
+                android:textSize="12sp"
+                app:layout_constraintStart_toEndOf="@+id/iconContainerDelete"
+                app:layout_constraintTop_toBottomOf="@+id/tvTitleDelete"
+                app:layout_constraintBottom_toBottomOf="parent"/>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- Save Button -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginHorizontal="24dp"
+            android:layout_marginTop="32dp"
+            android:background="@drawable/bg_btn_blue"
+            android:text="@string/ps_btn_save"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            app:layout_constraintTop_toBottomOf="@+id/rowDelete"/>
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

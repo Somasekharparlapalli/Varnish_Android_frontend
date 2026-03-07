@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">वार्निश</string>
+    <string name="nav_home">होम</string>
+    <string name="nav_patients">मरीज</string>
+    <string name="nav_reports">रिपोर्ट्स</string>
+    <string name="nav_settings">सेटिंग्स</string>
+    <string name="nav_profile">प्रोफ़ाइल</string>
+    
+    <string name="settings">सेटिंग्स</string>
+    <string name="notifications">सूचनाएं</string>
+    <string name="enabled">सक्षम</string>
+    <string name="disabled">अक्षम</string>
+    <string name="language">भाषा</string>
+    <string name="select_language">अपनी भाषा चुनें</string>
+    <string name="dark_mode">डार्क मोड</string>
+    
+    <string name="change_password">पासवर्ड बदलें</string>
+    <string name="privacy_settings">गोपनीयता सेटिंग्स</string>
+    <string name="help_faq">मदद और अक्सर पूछे जाने वाले सवाल</string>
+    <string name="about_app">ऐप के बारे में</string>
+    <string name="contact_support">सहायता प्राप्त करें</string>
+    <string name="feedback">प्रतिक्रिया</string>
+    <string name="terms_service">नियम और शर्तें</string>
+    <string name="app_info">ऐप की जानकारी</string>
+    <string name="system_disclaimer">सिस्टम डिस्क्लेमर</string>
+    
+    <string name="welcome_back">वापस स्वागत है</string>
+    <string name="quick_actions">त्वरित कार्रवाई</string>
+    <string name="action_scan_teeth">AI जोखिम विश्लेषण</string>
+    <string name="peptide_types">पेप्टाइड प्रकार</string>
+    <string name="varnish_info">वार्निश जानकारी</string>
+    <string name="scan_history">स्कैन इतिहास</string>
+</resources>

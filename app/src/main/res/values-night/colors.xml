@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark Mode Colors -->
+    <color name="white">#121212</color>
+    <color name="black">#FFFFFF</color>
+    
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#B0BEC5</color>
+    
+    <color name="card_border">#2C2C2C</color>
+    <color name="card_bg_blue">#1A237E</color>
+    <color name="card_bg_indigo">#283593</color>
+    <color name="card_bg_purple">#4A148C</color>
+    <color name="card_bg_green">#1B5E20</color>
+    <color name="card_bg_orange">#E65100</color>
+    <color name="card_bg_pink">#880E4F</color>
+
+    <color name="bg_red_light">#311B92</color> <!-- Placeholder for deep dark red -->
+    <color name="bg_teal_light">#004D40</color>
+    <color name="bg_yellow_light">#332D00</color>
+    
+    <color name="icon_bg_blue">#0D47A1</color>
+    <color name="icon_bg_green">#1B5E20</color>
+    <color name="icon_bg_orange">#E65100</color>
+    <color name="icon_bg_purple">#4A148C</color>
+    
+</resources>

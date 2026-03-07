@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">వార్నిష్</string>
+    <string name="nav_home">హోమ్</string>
+    <string name="nav_patients">రోగులు</string>
+    <string name="nav_reports">నివేదికలు</string>
+    <string name="nav_settings">సెట్టింగులు</string>
+    <string name="nav_profile">ప్రొఫైల్</string>
+    
+    <string name="settings">సెట్టింగులు</string>
+    <string name="notifications">నోటిఫికేషన్లు</string>
+    <string name="enabled">ప్రారంభించబడింది</string>
+    <string name="disabled">నిలిపివేయబడింది</string>
+    <string name="language">భాష</string>
+    <string name="select_language">మీ భాషను ఎంచుకోండి</string>
+    <string name="dark_mode">డార్క్ మోడ్</string>
+    
+    <string name="change_password">పాస్‌వర్డ్ మార్చు</string>
+    <string name="privacy_settings">గోప్యతా సెట్టింగులు</string>
+    <string name="help_faq">సహాయం &amp; FAQ</string>
+    <string name="about_app">యాప్ గురించి</string>
+    <string name="contact_support">సహాయం పొందండి</string>
+    <string name="feedback">అభిప్రాయం</string>
+    <string name="terms_service">నిబంధనలు &amp; షరతులు</string>
+    <string name="app_info">యాప్ సమాచారం</string>
+    <string name="system_disclaimer">సిస్టమ్ నిరాకరణ</string>
+    
+    <string name="welcome_back">తిరిగి స్వాగతం</string>
+    <string name="quick_actions">శీఘ్ర చర్యలు</string>
+    <string name="action_scan_teeth">AI రిస్క్ విశ్లేషణ</string>
+    <string name="peptide_types">పెప్టైడ్ రకాలు</string>
+    <string name="varnish_info">వార్నిష్ సమాచారం</string>
+    <string name="scan_history">స్కాన్ చరిత్ర</string>
+</resources>

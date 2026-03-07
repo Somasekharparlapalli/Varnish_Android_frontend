@@ -1,0 +1,19 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="#FF6D00">
+  <path
+      android:fillColor="@android:color/white"
+      android:pathData="M12,2A10,10,0,1,0,22,12A10,10,0,0,0,12,2ZM12,20a8,8,0,1,1,8,-8A8,8,0,0,1,12,20Z"/>
+   <path
+    android:fillColor="@android:color/white"
+    android:pathData="M12,6a2,2,0,1,0,2,2A2,2,0,0,0,12,6Z"/>
+   <!-- Simple circle + dot to represent AI/Brain concept abstractly if needed, or stick to simple circle-i style for limitations -->
+   <!-- Re-doing path for more brain-like if possible or just use a settings-gear-brain concept. -->
+   <!-- Let's use loop icon for now which represents 'processing' or 'system' -->
+   <path 
+    android:fillColor="@android:color/white"
+    android:pathData="M12,4V2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10c0,-2.76 -1.12,-5.26 -2.93,-7.07l-1.41,1.41C19.06,7.94 20,9.86 20,12c0,4.42 -3.58,8 -8,8s-8,-3.58 -8,-8 3.58,-8 8,-8v2l4,-4 -4,-4z"/>
+</vector>

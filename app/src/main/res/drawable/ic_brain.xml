@@ -1,0 +1,25 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M16.5,3c-1.74,0 -3.41,0.81 -4.5,2.09C10.91,3.81 9.24,3 7.5,3 4.42,3 2,5.42 2,8.5c0,3.78 4.16,6.86 7.11,9.54L12,20.35l2.89,-2.32C17.84,15.36 22,12.28 22,8.5 22,5.42 19.58,3 16.5,3zM12,17l-0.55,-0.45C9.07,14.37 5,11.23 5,8.5c0,-1.33 1.09,-2.5 2.5,-2.5 0.9,0 1.82,0.51 2.37,1.48h4.25c0.55,-0.97 1.47,-1.48 2.37,-1.48 1.41,0 2.5,1.17 2.5,2.5 0,2.73 -4.07,5.87 -6.45,8.05L12,17z"/>
+    <!-- Added simple lines to simulate brain folds -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:pathData="M9,9 C9,11 8,12 7,12"/>
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:pathData="M15,9 C15,11 16,12 17,12"/>
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:pathData="M12,7 v4"/>
+</vector>

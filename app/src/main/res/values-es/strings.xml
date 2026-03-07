@@ -1,0 +1,139 @@
+<resources>
+    <string name="app_name">varnish</string>
+    <string name="doctor_sign_in">Inicio de sesión del médico</string>
+    <string name="welcome_back_doctor">Bienvenido de nuevo, Doctor</string>
+    <string name="sign_in_to_manage">Inicia sesión para gestionar tus pacientes</string>
+    <string name="email_address">Correo electrónico</string>
+    <string name="password">Contraseña</string>
+    <string name="sign_in">Iniciar Sesión</string>
+    <string name="nav_home">Inicio</string>
+    <string name="nav_patients">Pacientes</string>
+    <string name="nav_reports">Informes</string>
+    <string name="nav_settings">Configuración</string>
+    <string name="nav_profile">Perfil</string>
+    <string name="quick_actions">Acciones Rápidas</string>
+    <string name="action_scan_teeth">Escanear Dientes</string>
+    <string name="recent_checkups">Chequeos Recientes</string>
+    <string name="view_all">Ver Todo</string>
+    <string name="my_patients">Mis Pacientes</string>
+    
+    <!-- Settings Strings -->
+    <string name="settings">Configuración</string>
+    <string name="notifications">Notificaciones</string>
+    <string name="enabled">Habilitado</string>
+    <string name="disabled">Deshabilitado</string>
+    <string name="language">Idioma</string>
+    <string name="select_language">Selecciona tu idioma</string>
+    <string name="dark_mode">Modo Oscuro</string>
+    <string name="change_password">Cambiar Contraseña</string>
+    <string name="update_password">Actualiza tu contraseña</string>
+    <string name="privacy_settings">Configuración de Privacidad</string>
+    <string name="manage_privacy">Gestionar datos y privacidad</string>
+    <string name="help_faq">Ayuda y FAQ</string>
+    <string name="get_help">Obtén ayuda y respuestas</string>
+    <string name="about_app">Sobre la App</string>
+    <string name="version_info">Versión e información</string>
+    <string name="contact_support">Contactar Soporte</string>
+    <string name="get_team_help">Obtén ayuda de nuestro equipo</string>
+    <string name="feedback">Comentarios</string>
+    <string name="send_feedback">Envíanos tus comentarios</string>
+    <string name="terms_service">Términos de Servicio</string>
+    <string name="read_terms">Lee nuestros términos y condiciones</string>
+    <string name="app_info">Info de App y Versión</string>
+    <string name="version_1_0_0">Versión 1.0.0</string>
+    <string name="system_disclaimer">Descargo de Responsabilidad</string>
+    <string name="legal_info">Información legal importante</string>
+    <string name="logging_out">Cerrando sesión...</string>
+    
+    <!-- Home Screen Strings -->
+    <string name="welcome_back">Bienvenido de nuevo</string>
+    <string name="peptide_types">Tipos de Péptidos</string>
+    <string name="varnish_info">Info. Barniz</string>
+    <string name="scan_history">Historial</string>
+    <string name="prevention_tips">Consejos</string>
+    <string name="saved_plans">Planes Guardados</string>
+    <string name="opening_chat">Abriendo chat...</string>
+    <string name="error_opening_saved_plans">Error al abrir planes guardados</string>
+    <string name="scan_teeth_clicked">Escanear dientes clicado</string>
+    
+    <string name="oral_health_status">Estado de Salud Oral</string>
+    <string name="updated_today">Actualizado hoy</string>
+    <string name="status_good">Bueno</string>
+    <string name="risk_level_low">Nivel de Riesgo: Bajo</string>
+    
+    <!-- Profile Strings -->
+    <string name="dental_specialist">Especialista en Cuidado Dental</string>
+    <string name="personal_information">Información Personal</string>
+    <string name="member_since">Miembro Desde</string>
+    <string name="edit_profile">Editar Perfil</string>
+    <string name="account_settings">Configuración de Cuenta</string>
+    <string name="personal_info">Info. Personal</string>
+    <string name="update_details">Actualiza tus detalles</string>
+    <string name="password_change">Cambio de Contraseña</string>
+    <string name="security_privacy">Seguridad y Privacidad</string>
+    <string name="security_sign_in">Seguridad e Inicio de Sesión</string>
+    <string name="two_factor_auth">Autenticación de dos factores</string>
+    <string name="data_privacy">Datos y Privacidad</string>
+    <string name="manage_data">Gestiona tus datos</string>
+    <string name="medical_history">Historial Médico</string>
+    <string name="view_records">Ver registros de salud</string>
+    <string name="sign_out">Cerrar Sesión</string>
+    
+    <!-- Edit Profile Strings -->
+    <string name="update_personal_info">Actualiza tu información personal</string>
+    <string name="change_photo">Cambiar Foto</string>
+    <string name="label_full_name">Nombre Completo</string>
+    <string name="profile_info_desc">Mantén tu información actualizada para asegurar una comunicación precisa y recomendaciones personalizadas.</string>
+    <string name="cancel">Cancelar</string>
+    <string name="save_changes">Guardar Cambios</string>
+
+    <!-- Change Password Screen -->
+    <string name="cp_title">Cambiar Contraseña</string>
+    <string name="cp_subtitle">Actualiza la contraseña de tu cuenta</string>
+    <string name="cp_security_tips">Consejos de Seguridad</string>
+    <string name="cp_tip_1">• Usa al menos 8 caracteres</string>
+    <string name="cp_tip_2">• Mezcla letras mayúsculas y minúsculas</string>
+    <string name="cp_tip_3">• Incluye números y caracteres especiales</string>
+    <string name="cp_tip_4">• No uses información personal</string>
+    <string name="cp_current_password">Contraseña Actual</string>
+    <string name="cp_hint_current">Ingresa contraseña actual</string>
+    <string name="cp_new_password">Nueva Contraseña</string>
+    <string name="cp_hint_new">Ingresa nueva contraseña</string>
+    <string name="cp_confirm_password">Confirmar Nueva Contraseña</string>
+    <string name="cp_hint_confirm">Reingresa nueva contraseña</string>
+    <string name="cp_requirements_title">Requisitos de Contraseña</string>
+    <string name="cp_req_6_chars">Al menos 6 caracteres</string>
+    <string name="cp_req_uppercase">Una letra mayúscula</string>
+    <string name="cp_req_number">Un número</string>
+    <string name="cp_btn_update">Actualizar Contraseña</string>
+
+    <!-- Privacy Settings Screen -->
+    <string name="ps_title">Configuración de Privacidad</string>
+    <string name="ps_header_desc">Gestionar datos y privacidad</string>
+    <string name="ps_privacy_matters">Tu Privacidad Importa</string>
+    <string name="ps_privacy_desc">Controla cómo se recopilan, usan y comparten tus datos. Estamos comprometidos a proteger tu privacidad.</string>
+
+    <string name="ps_cat_data_collection">Recopilación de Datos</string>
+    <string name="ps_diagnostic_data">Compartir Datos de Diagnóstico</string>
+    <string name="ps_diagnostic_desc">Ayuda a mejorar la precisión de la IA</string>
+    <string name="ps_usage_analytics">Análisis de Uso</string>
+    <string name="ps_usage_desc">Datos anónimos de uso de la app</string>
+    <string name="ps_location_services">Servicios de Ubicación</string>
+    <string name="ps_location_desc">Encontrar clínicas dentales cercanas</string>
+
+    <string name="ps_cat_personalization">Personalización</string>
+    <string name="ps_personalized_recs">Recomendaciones Personalizadas</string>
+    <string name="ps_recs_desc">Sugerencias de tratamiento basadas en IA</string>
+    <string name="ps_marketing">Comunicaciones de Marketing</string>
+    <string name="ps_marketing_desc">Boletines y actualizaciones</string>
+    <string name="ps_third_party">Compartir con Terceros</string>
+    <string name="ps_third_party_desc">Compartir con socios</string>
+
+    <string name="ps_cat_data_mgmt">Gestión de Datos</string>
+    <string name="ps_export_data">Exportar Mis Datos</string>
+    <string name="ps_export_desc">Descargar una copia de tus datos</string>
+    <string name="ps_delete_data">Eliminar Todos Mis Datos</string>
+    <string name="ps_delete_desc">Eliminar permanentemente tus datos</string>
+
+    <string name="ps_btn_save">Guardar Configuración</string>
+</resources>

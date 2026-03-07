@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="100.0"
+    android:viewportHeight="100.0">
+
+    <!-- Blue rounded background -->
+    <path
+        android:fillColor="#2979FF"
+        android:pathData="M 22.5,10 h 55 c 6.9,0 12.5,5.6 12.5,12.5 v 55 c 0,6.9 -5.6,12.5 -12.5,12.5 h -55 c -6.9,0 -12.5,-5.6 -12.5,-12.5 v -55 c 0,-6.9 5.6,-12.5 12.5,-12.5 z" />
+
+    <!-- Stethoscope -->
+    <group
+        android:translateX="25.0"
+        android:translateY="20.0"
+        android:scaleX="2.5"
+        android:scaleY="2.5">
+        
+        <!-- Left Earpiece -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M 6.5,2 C 5.67,2 5,2.67 5,3.5 C 5,4.33 5.67,5 6.5,5 C 7.33,5 8,4.33 8,3.5 C 8,2.67 7.33,2 6.5,2 Z" />
+            
+        <!-- Right Earpiece -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M 14.5,2 C 13.67,2 13,2.67 13,3.5 C 13,4.33 13.67,5 14.5,5 C 15.33,5 16,4.33 16,3.5 C 16,2.67 15.33,2 14.5,2 Z" />
+
+        <!-- U-Tube joining left and right -->
+        <path
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="1.8"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:fillColor="#00000000"
+            android:pathData="M 6.5,4.5 C 6.5,10.64 6.5,13.5 10.5,13.5 C 14.5,13.5 14.5,10.64 14.5,4.5" />
+
+        <!-- Dropping tube and loop on the right side -->
+        <path
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="1.8"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:fillColor="#00000000"
+            android:pathData="M 10.5,13.5 v 2.5 c 0,2 -1.5,3.5 -3.5,3.5 c -1.5,0 -3,-1.5 -3,-3 c 0,-1.5 1.5,-3 3,-3 c 3.5,0 7.5,3 7.5,6" />
+
+        <!-- Chest Piece Outer Circle -->
+        <path
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="1.8"
+            android:fillColor="#00000000"
+            android:pathData="M 13.5,19.5 A 1.8,1.8 0 1,0 17.1,19.5 A 1.8,1.8 0 1,0 13.5,19.5" />
+
+        <!-- Inner sound Dot -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M 14.8,19.5 A 0.5,0.5 0 1,0 15.8,19.5 A 0.5,0.5 0 1,0 14.8,19.5" />
+    </group>
+</vector>
