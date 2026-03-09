@@ -22,7 +22,6 @@
             android:id="@+id/headerBackground"
             android:layout_width="0dp"
             android:layout_height="280dp"
-            android:backgroundTint="#2979FF"
             android:background="@drawable/bg_header_curve"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -116,7 +115,7 @@
                 android:padding="24dp">
 
                 <TextView
-                    android:text="Personal Information"
+                    android:text="@string/profile_information"
                     android:textStyle="bold"
                     android:textSize="14sp"
                     android:textColor="#757575"

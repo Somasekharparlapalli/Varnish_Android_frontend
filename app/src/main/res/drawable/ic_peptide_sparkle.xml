@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <!-- Large Rounded Sparkle -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M52,22c0,0 0,26 26,26c-26,0 -26,26 -26,26c0,0 0,-26 -26,-26c26,0 26,-26 26,-26z" />
+    <!-- Small Rounded Sparkle (Top Right) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M78,12c0,0 0,10 10,10c-10,0 -10,10 -10,10c0,0 0,-10 -10,-10c10,0 10,-10 10,-10z" />
+    <!-- Accent Circle (Bottom Left) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M28,80m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0" />
+</vector>

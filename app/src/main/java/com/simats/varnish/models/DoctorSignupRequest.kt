@@ -8,6 +8,7 @@ data class DoctorSignupRequest(
     @SerializedName("phone") val phone: String,
     @SerializedName("medicalLicenseNumber") val medicalLicenseNumber: String,
     @SerializedName("specialty") val specialty: String,
+    @SerializedName("clinicName") val clinicName: String,
     @SerializedName("password") val password: String,
     @SerializedName("confirmPassword") val confirmPassword: String
 )

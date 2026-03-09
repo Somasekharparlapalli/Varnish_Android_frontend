@@ -14,11 +14,12 @@ class PreventionTipsActivity : BaseActivity() {
         setupBottomNavigation(-1)
 
         findViewById<ImageView>(R.id.btnBack).setOnClickListener {
-            onBackPressed()
+            onBackPressedDispatcher.onBackPressed()
         }
 
-        findViewById<FloatingActionButton>(R.id.fabChat).setOnClickListener {
-            Toast.makeText(this, "AI Chat Assistant", Toast.LENGTH_SHORT).show()
+        findViewById<android.widget.Button>(R.id.btnLearnMoreVarnish).setOnClickListener {
+            val intent = android.content.Intent(this, VarnishInfoActivity::class.java)
+            startActivity(intent)
         }
     }
 }

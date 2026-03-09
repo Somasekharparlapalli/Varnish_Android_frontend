@@ -12,6 +12,14 @@
         android:layout_height="wrap_content"
         android:paddingBottom="40dp">
 
+        <!-- Header Background -->
+        <View
+            android:id="@+id/headerBackground"
+            android:layout_width="match_parent"
+            android:layout_height="140dp"
+            android:background="@drawable/bg_header_curve"
+            app:layout_constraintTop_toTopOf="parent" />
+
         <!-- Header -->
         <ImageView
             android:id="@+id/btnBack"
@@ -22,7 +30,7 @@
             android:src="@drawable/ic_arrow_back"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:tint="#424242" />
+            app:tint="@color/white" />
 
         <TextView
             android:id="@+id/tvTitle"
@@ -30,7 +38,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:text="Add New Patient"
-            android:textColor="#212121"
+            android:textColor="@color/white"
             android:textSize="20sp"
             android:textStyle="bold"
             app:layout_constraintStart_toEndOf="@+id/btnBack"
@@ -40,8 +48,8 @@
             android:id="@+id/divider"
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:layout_marginTop="24dp"
-            android:background="#EEEEEE"
+            android:layout_marginTop="32dp"
+            android:background="@android:color/transparent"
             app:layout_constraintTop_toBottomOf="@+id/tvTitle" />
 
         <!-- Form Fields -->

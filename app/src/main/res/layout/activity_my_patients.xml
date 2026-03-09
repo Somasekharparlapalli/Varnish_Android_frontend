@@ -69,7 +69,23 @@
         app:layout_constraintTop_toBottomOf="@+id/tvTitle" />
 
     <!-- Header Group Icon -->
+
+    <ImageView
+        android:id="@+id/btnDelete"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/bg_circle_white"
+        android:padding="10dp"
+        android:src="@drawable/ic_delete_red"
+        android:visibility="gone"
+        app:layout_constraintEnd_toStartOf="@+id/headerGroupIcon"
+        app:layout_constraintTop_toTopOf="@+id/headerGroupIcon"
+        app:layout_constraintBottom_toBottomOf="@+id/headerGroupIcon"
+        app:tint="#D32F2F" />
+
     <FrameLayout
+        android:id="@+id/headerGroupIcon"
         android:layout_width="40dp"
         android:layout_height="40dp"
         android:layout_marginEnd="24dp"
@@ -117,6 +133,7 @@
 
         <!-- Total -->
         <LinearLayout
+            android:id="@+id/cardTotal"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -126,7 +143,9 @@
             android:paddingVertical="16dp"
             android:paddingHorizontal="8dp"
             android:gravity="center"
-            android:elevation="4dp">
+            android:elevation="4dp"
+            android:clickable="true"
+            android:focusable="true">
 
             <TextView
                 android:id="@+id/tvTotalCount"
@@ -148,6 +167,7 @@
 
         <!-- Active -->
         <LinearLayout
+            android:id="@+id/cardActive"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -157,7 +177,9 @@
             android:paddingVertical="16dp"
             android:paddingHorizontal="8dp"
             android:gravity="center"
-            android:elevation="4dp">
+            android:elevation="4dp"
+            android:clickable="true"
+            android:focusable="true">
 
             <TextView
                 android:id="@+id/tvActiveCount"
@@ -179,6 +201,7 @@
 
         <!-- Scheduled / Non Active -->
         <LinearLayout
+            android:id="@+id/cardScheduled"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -188,7 +211,9 @@
             android:paddingVertical="16dp"
             android:paddingHorizontal="8dp"
             android:gravity="center"
-            android:elevation="4dp">
+            android:elevation="4dp"
+            android:clickable="true"
+            android:focusable="true">
 
             <TextView
                 android:id="@+id/tvScheduledCount"

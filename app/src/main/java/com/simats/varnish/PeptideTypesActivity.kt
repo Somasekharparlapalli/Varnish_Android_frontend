@@ -19,15 +19,13 @@ class PeptideTypesActivity : BaseActivity(){
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_peptide_types)
 
-        setupBottomNavigation(-1) // No tab highlighted as this is a sub-page
-
         layoutPeptides = findViewById(R.id.layoutPeptides)
 
         findViewById<View>(R.id.btnBack).setOnClickListener {
             onBackPressedDispatcher.onBackPressed()
         }
 
-        setupBottomNavigation(-1) // No tab highlighted as this is a sub-page
+        setupBottomNavigation(-1) 
         setupPeptideList()
     }
 
@@ -127,12 +125,22 @@ class PeptideTypesActivity : BaseActivity(){
              contentLayout.background = shape
 
             // Show More Text Color
+            val layoutShowMore = view.findViewById<LinearLayout>(R.id.layoutShowMore)
             val tvShowMoreText = view.findViewById<TextView>(R.id.tvShowMoreText)
             val ivShowMoreIcon = view.findViewById<ImageView>(R.id.ivShowMoreIcon)
 
             tvShowMoreText.setTextColor(Color.parseColor(peptide.primaryColor))
             ivShowMoreIcon.setColorFilter(Color.parseColor(peptide.primaryColor))
              
+            val clickListener = View.OnClickListener {
+                androidx.appcompat.app.AlertDialog.Builder(this)
+                    .setTitle(peptide.title)
+                    .setMessage("${peptide.subtitle}\n\n${peptide.description}\n\n${peptide.effectiveness}\n${peptide.duration}")
+                    .setPositiveButton("Close", null)
+                    .show()
+            }
+            layoutShowMore.setOnClickListener(clickListener)
+            view.setOnClickListener(clickListener) // Make entire card clickable for easier interaction
 
             layoutPeptides.addView(view, i)
         }

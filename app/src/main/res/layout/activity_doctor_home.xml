@@ -34,27 +34,27 @@
 
                 <de.hdodenhof.circleimageview.CircleImageView
                     android:id="@+id/ivProfile"
-                    android:layout_width="56dp"
-                    android:layout_height="56dp"
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
                     android:layout_marginStart="16dp"
-                    android:layout_marginTop="32dp"
                     android:src="@drawable/ic_user_profile"
                     app:civ_border_color="@color/white"
                     app:civ_border_width="2dp"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintTop_toTopOf="@+id/headerBackground"
+                    app:layout_constraintBottom_toBottomOf="@+id/headerBackground" />
 
                 <LinearLayout
                     android:id="@+id/llHeaderDetails"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:layout_marginStart="12dp"
+                    android:layout_marginStart="16dp"
                     android:layout_marginEnd="16dp"
                     app:layout_constraintStart_toEndOf="@+id/ivProfile"
                     app:layout_constraintEnd_toStartOf="@+id/btnNotification"
-                    app:layout_constraintTop_toTopOf="@+id/ivProfile"
-                    app:layout_constraintBottom_toBottomOf="@+id/ivProfile">
+                    app:layout_constraintTop_toTopOf="@+id/headerBackground"
+                    app:layout_constraintBottom_toBottomOf="@+id/headerBackground">
 
                     <TextView
                         android:id="@+id/tvGreeting"
@@ -85,6 +85,25 @@
                         android:textSize="13sp"
                         android:textStyle="normal" />
 
+                    <TextView
+                        android:id="@+id/tvCurrentDate"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="March 08, 2026"
+                        android:textColor="#B3FFFFFF"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:id="@+id/tvClinicName"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Varnish Dental Clinic"
+                        android:textColor="#CCFFFFFF"
+                        android:textSize="12sp"
+                        android:textStyle="italic" />
+
                 </LinearLayout>
 
                 <!-- Notification Bell -->
@@ -95,9 +114,9 @@
                     android:layout_marginEnd="16dp"
                     android:background="@drawable/bg_circle_white"
                     android:backgroundTint="#20FFFFFF" 
-                    app:layout_constraintBottom_toBottomOf="@+id/ivProfile"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="@+id/ivProfile">
+                    app:layout_constraintTop_toTopOf="@+id/headerBackground"
+                    app:layout_constraintBottom_toBottomOf="@+id/headerBackground">
                     
                     <ImageView
                         android:id="@+id/ivNotificationIcon"
@@ -126,6 +145,9 @@
                         android:layout_height="110dp"
                         android:layout_weight="1"
                         android:layout_marginEnd="6dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground"
                         app:cardCornerRadius="16dp"
                         app:cardElevation="0dp"
                         app:strokeWidth="1dp"
@@ -167,6 +189,9 @@
                         android:layout_height="110dp"
                         android:layout_weight="1"
                         android:layout_marginHorizontal="6dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground"
                         app:cardCornerRadius="16dp"
                         app:cardElevation="0dp"
                         app:strokeWidth="1dp"
@@ -208,6 +233,9 @@
                         android:layout_height="110dp"
                         android:layout_weight="1"
                         android:layout_marginStart="6dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground"
                         app:cardCornerRadius="16dp"
                         app:cardElevation="0dp"
                         app:strokeWidth="1dp"
@@ -249,11 +277,11 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
-                    android:layout_marginTop="24dp"
+                    android:layout_marginTop="28dp"
                     android:text="@string/quick_actions"
-                    android:textColor="@color/text_primary"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
+                    android:textColor="#374151"
+                    android:textSize="16sp"
+                    android:fontFamily="sans-serif-medium"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/llQuickStats" />
 

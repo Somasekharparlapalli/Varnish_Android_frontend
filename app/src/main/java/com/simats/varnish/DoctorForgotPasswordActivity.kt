@@ -11,7 +11,7 @@ import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 
-class DoctorForgotPasswordActivity : AppCompatActivity() {
+class DoctorForgotPasswordActivity : BaseActivity() {
 
     private lateinit var etEmail: EditText
     private lateinit var btnSend: Button

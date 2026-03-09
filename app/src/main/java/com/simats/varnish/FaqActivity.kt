@@ -35,6 +35,7 @@ class FaqActivity : BaseActivity() {
              Toast.makeText(this, "AI Chat Assistant", Toast.LENGTH_SHORT).show()
         }
 
+        setupBottomNavigation(-1)
         loadFaqItems()
     }
 

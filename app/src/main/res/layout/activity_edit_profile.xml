@@ -48,7 +48,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="@string/update_personal_info"
+                android:text="@string/update_profile_info"
                 android:textColor="#757575"
                 android:textSize="14sp"
                 app:layout_constraintStart_toStartOf="@+id/tvTitle"
@@ -77,6 +77,7 @@
                 
             <!-- Overlay icon for placeholder -->
             <ImageView
+                android:id="@+id/ivProfileIcon"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:src="@drawable/ic_person"
@@ -86,6 +87,27 @@
                 app:layout_constraintEnd_toEndOf="@+id/ivProfile"
                 app:layout_constraintStart_toStartOf="@+id/ivProfile"
                 app:layout_constraintTop_toTopOf="@+id/ivProfile"/>
+
+            <FrameLayout
+                android:id="@+id/btnEditPhotoPencil"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:background="@drawable/bg_circle_blue_filled"
+                android:elevation="4dp"
+                android:clickable="true"
+                android:focusable="true"
+                app:layout_constraintBottom_toBottomOf="@id/ivProfile"
+                app:layout_constraintEnd_toEndOf="@id/ivProfile">
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_edit"
+                    android:clickable="false"
+                    android:focusable="false"
+                    app:tint="@android:color/white" />
+            </FrameLayout>
 
             <TextView
                 android:id="@+id/tvChangePhoto"
@@ -255,6 +277,38 @@
                     android:textSize="16sp"
                     android:layout_marginBottom="20dp"/>
 
+                <!-- Clinic Name -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="8dp">
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:src="@drawable/ic_business"
+                        app:tint="#616161"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="Clinic Name"
+                        android:textColor="#424242"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <EditText
+                    android:id="@+id/etClinicName"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:background="@drawable/bg_edit_text"
+                    android:paddingHorizontal="16dp"
+                    android:textColor="#212121"
+                    android:textSize="16sp"
+                    android:inputType="textCapWords"
+                    android:layout_marginBottom="20dp"/>
+
                 <!-- Bio -->
                  <LinearLayout
                     android:layout_width="match_parent"
@@ -319,7 +373,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Profile Information"
+                        android:text="@string/profile_information"
                         android:textColor="#212121"
                         android:textSize="14sp"
                         android:textStyle="bold"

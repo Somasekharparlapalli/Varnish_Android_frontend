@@ -15,13 +15,14 @@ import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 
-class DoctorSignupActivity : AppCompatActivity() {
+class DoctorSignupActivity : BaseActivity() {
 
     private lateinit var etName: EditText
     private lateinit var etEmail: EditText
     private lateinit var etPhone: EditText
     private lateinit var etLicense: EditText
     private lateinit var etSpecialty: EditText
+    private lateinit var etClinicName: EditText
     private lateinit var etPassword: EditText
     private lateinit var etConfirmPassword: EditText
     private lateinit var btnCreateAccount: AppCompatButton
@@ -47,6 +48,7 @@ class DoctorSignupActivity : AppCompatActivity() {
         etPhone = findViewById(R.id.etPhone)
         etLicense = findViewById(R.id.etLicense)
         etSpecialty = findViewById(R.id.etSpecialty)
+        etClinicName = findViewById(R.id.etClinicName)
         etPassword = findViewById(R.id.etPassword)
         etConfirmPassword = findViewById(R.id.etConfirmPassword)
         btnCreateAccount = findViewById(R.id.btnCreateAccount)
@@ -97,12 +99,13 @@ class DoctorSignupActivity : AppCompatActivity() {
         val phone = etPhone.text.toString().trim()
         val license = etLicense.text.toString().trim()
         val specialty = etSpecialty.text.toString().trim()
+        val clinicName = etClinicName.text.toString().trim()
         val password = etPassword.text.toString().trim()
         val confirmPassword = etConfirmPassword.text.toString().trim()
 
         // Basic Validation
         if (name.isEmpty() || email.isEmpty() || phone.isEmpty() || license.isEmpty() ||
-            specialty.isEmpty() || password.isEmpty() || confirmPassword.isEmpty()) {
+            specialty.isEmpty() || clinicName.isEmpty() || password.isEmpty() || confirmPassword.isEmpty()) {
             Toast.makeText(this, "Please fill all fields", Toast.LENGTH_SHORT).show()
             return
         }
@@ -123,6 +126,7 @@ class DoctorSignupActivity : AppCompatActivity() {
             phone = phone,
             medicalLicenseNumber = license,
             specialty = specialty,
+            clinicName = clinicName,
             password = password,
             confirmPassword = confirmPassword
         )

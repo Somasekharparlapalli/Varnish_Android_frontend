@@ -534,5 +534,9 @@ class AnalysisResultActivity : BaseActivity() {
         findViewById<com.google.android.material.button.MaterialButton>(R.id.btnViewAllPeptides).setOnClickListener {
             startActivity(Intent(this, PeptideTypesActivity::class.java))
         }
+
+        findViewById<CardView>(R.id.btnScheduleFollowUpResult)?.setOnClickListener {
+            startActivity(Intent(this, ScheduleAppointmentActivity::class.java))
+        }
     }
 }

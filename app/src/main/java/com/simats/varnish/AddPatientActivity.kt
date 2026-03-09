@@ -16,7 +16,7 @@ import retrofit2.Callback
 import retrofit2.Response
 
 
-class AddPatientActivity : AppCompatActivity() {
+class AddPatientActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -152,8 +152,7 @@ class AddPatientActivity : AppCompatActivity() {
 
         val apiService = RetrofitClient.instance
 
-        // Convert doctorId safely to Int
-        val doctorId = VarnishApplication.getDoctorId()?.toIntOrNull()
+        val doctorId = VarnishApplication.getDoctorId()
 
         if (doctorId == null) {
             Toast.makeText(

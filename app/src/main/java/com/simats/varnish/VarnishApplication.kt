@@ -10,7 +10,8 @@ class VarnishApplication : Application() {
         lateinit var prefs: VarnishPreferences
 
         fun getDoctorId(): String? {
-            return prefs.getDoctorId()
+            val id = prefs.getDoctorId()
+            return id?.split(".")?.get(0) // Handle cases like "1.0"
         }
     }
 

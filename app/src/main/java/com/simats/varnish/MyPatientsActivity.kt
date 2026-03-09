@@ -18,22 +18,83 @@ import com.simats.varnish.network.RetrofitClient
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
+import androidx.activity.OnBackPressedCallback
 
 class MyPatientsActivity : BaseActivity() {
 
     private lateinit var dbHelper: DatabaseHelper
     private lateinit var adapter: PatientCardAdapter
     private val uiPatientList = mutableListOf<PatientUIModel>()
+    private lateinit var btnDelete: ImageView
+    private var currentFilter: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_my_patients)
 
         dbHelper = DatabaseHelper(this)
+        btnDelete = findViewById(R.id.btnDelete)
 
         setupHeader()
         setupSearch()
+        setupStatsClick()
         setupBottomNavigation(R.id.nav_patients)
+        
+        btnDelete.setOnClickListener {
+            showDeleteConfirmation()
+        }
+
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (::adapter.isInitialized && adapter.isSelectionMode) {
+                    adapter.isSelectionMode = false
+                    btnDelete.visibility = View.GONE
+                } else {
+                    isEnabled = false
+                    onBackPressedDispatcher.onBackPressed()
+                    isEnabled = true
+                }
+            }
+        })
+    }
+
+    private fun showDeleteConfirmation() {
+        androidx.appcompat.app.AlertDialog.Builder(this)
+            .setTitle("Delete Patients")
+            .setMessage("Are you sure you want to delete ${adapter.selectedIds.size} patients?")
+            .setPositiveButton("Delete") { _, _ -> deleteSelectedPatients() }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
+
+    private fun deleteSelectedPatients() {
+        val selectedIds = adapter.selectedIds.toList()
+        var successCount = 0
+        
+        selectedIds.forEach { localId ->
+            // 1. Delete Locally
+            val deletedLocal = dbHelper.deletePatient(localId)
+            
+            // 2. Delete Remotely (Optional but Recommended)
+            val patient = uiPatientList.find { it.id == localId }
+            patient?.remoteId?.let { remoteId ->
+                RetrofitClient.instance.deletePatient(remoteId).enqueue(object : Callback<com.simats.varnish.models.GenericResponse> {
+                    override fun onResponse(call: Call<com.simats.varnish.models.GenericResponse>, response: retrofit2.Response<com.simats.varnish.models.GenericResponse>) {
+                        if (response.isSuccessful) android.util.Log.d("Delete", "Deleted $remoteId from server")
+                    }
+                    override fun onFailure(call: Call<com.simats.varnish.models.GenericResponse>, t: Throwable) {
+                        android.util.Log.e("Delete", "Failed to delete $remoteId from server")
+                    }
+                })
+            }
+
+            if (deletedLocal) successCount++
+        }
+
+        Toast.makeText(this, "Deleted $successCount patients", Toast.LENGTH_SHORT).show()
+        adapter.isSelectionMode = false
+        btnDelete.visibility = View.GONE
+        loadLocalPatients()
     }
 
     override fun onResume() {
@@ -68,50 +129,114 @@ class MyPatientsActivity : BaseActivity() {
         })
     }
 
-    private fun loadPatients() {
-        val doctorId = VarnishApplication.getDoctorId()?.toIntOrNull()
+    private fun setupStatsClick() {
+        findViewById<View>(R.id.cardTotal).setOnClickListener {
+            filterPatients(null)
+            highlightCard(R.id.cardTotal)
+        }
+        findViewById<View>(R.id.cardActive).setOnClickListener {
+            filterPatients("Active")
+            highlightCard(R.id.cardActive)
+        }
+        findViewById<View>(R.id.cardScheduled).setOnClickListener {
+            filterPatients("Non Active")
+            highlightCard(R.id.cardScheduled)
+        }
+        
+        // Initial highlight
+        highlightCard(R.id.cardTotal)
+    }
 
-        if (doctorId == null) {
-            loadLocalPatients()
+    private fun filterPatients(status: String?) {
+        currentFilter = status
+        val filtered = when (status) {
+            null -> uiPatientList
+            "Non Active" -> uiPatientList.filter { it.status != "Active" }
+            else -> uiPatientList.filter { it.status == status }
+        }
+        setupRecyclerView(filtered)
+        findViewById<TextView>(R.id.tvListHeader).text = if (status == null) "Patient List (${filtered.size})" else "$status Patients (${filtered.size})"
+    }
+
+    private fun highlightCard(selectedId: Int) {
+        val cards = listOf(R.id.cardTotal, R.id.cardActive, R.id.cardScheduled)
+        cards.forEach { id ->
+            val view = findViewById<View>(id)
+            if (id == selectedId) {
+                view.alpha = 1.0f
+                view.elevation = dpToPx(8)
+            } else {
+                view.alpha = 0.6f
+                view.elevation = dpToPx(2)
+            }
+        }
+    }
+
+    private fun dpToPx(dp: Int): Float {
+        return dp * resources.displayMetrics.density
+    }
+
+    private fun loadPatients() {
+        val doctorId = VarnishApplication.getDoctorId()
+
+        if (doctorId.isNullOrBlank()) {
+            RetrofitClient.instance.getPatients(null)
+                .enqueue(object : Callback<PatientListResponse> {
+                    override fun onResponse(call: Call<PatientListResponse>, response: Response<PatientListResponse>) {
+                        handleSyncResponse(response)
+                    }
+                    override fun onFailure(call: Call<PatientListResponse>, t: Throwable) {
+                        handleSyncFailure(t)
+                    }
+                })
             return
         }
 
         RetrofitClient.instance.getPatients(doctorId)
             .enqueue(object : Callback<PatientListResponse> {
                 override fun onResponse(call: Call<PatientListResponse>, response: Response<PatientListResponse>) {
-                    if (response.isSuccessful && response.body() != null) {
-                        val patientResponse = response.body()!!
-                        if (patientResponse.status) {
-                            val remotePatients = patientResponse.data
-                            val remoteIds = mutableListOf<String>()
-                            for (p in remotePatients) {
-                                remoteIds.add(p.id)
-                                dbHelper.upsertPatientByPatientId(
-                                    patientId = p.id,
-                                    name = p.full_name ?: "Unknown",
-                                    age = "${p.age}", 
-                                    gender = p.gender ?: "Unknown",
-                                    phone = p.phone_number ?: "",
-                                    medicalHistory = p.medical_history ?: "None",
-                                    oralHygiene = p.oral_hygiene_score ?: "Unknown",
-                                    status = p.status ?: "Active",
-                                    dateAdded = p.dateAdded ?: "Just now"
-                                )
-                            }
-                            dbHelper.removeDeletedRemotePatients(remoteIds)
-                            loadLocalPatients()
-                        } else {
-                            loadLocalPatients()
-                        }
-                    } else {
-                        loadLocalPatients()
-                    }
+                    handleSyncResponse(response)
                 }
 
                 override fun onFailure(call: Call<PatientListResponse>, t: Throwable) {
-                    loadLocalPatients()
+                    handleSyncFailure(t)
                 }
             })
+    }
+
+    private fun handleSyncResponse(response: Response<PatientListResponse>) {
+        if (response.isSuccessful && response.body() != null) {
+            val patientResponse = response.body()!!
+            if (patientResponse.status) {
+                val remotePatients = patientResponse.data
+                val remoteIds = remotePatients.map { it.id }
+                
+                for (p in remotePatients) {
+                    dbHelper.upsertPatientByPatientId(
+                        patientId = p.id,
+                        name = p.full_name ?: "Unknown",
+                        age = "${p.age ?: 0}", 
+                        gender = p.gender ?: "Unknown",
+                        phone = p.phone_number ?: "",
+                        medicalHistory = p.medical_history ?: "None",
+                        oralHygiene = p.oral_hygiene_score ?: "Unknown",
+                        status = p.status ?: "Active",
+                        dateAdded = p.dateAdded ?: "Just now"
+                    )
+                }
+                dbHelper.removeDeletedRemotePatients(remoteIds) 
+                loadLocalPatients()
+            } else {
+                Toast.makeText(this@MyPatientsActivity, patientResponse.message ?: "Sync error", Toast.LENGTH_SHORT).show()
+                loadLocalPatients()
+            }
+        } else {
+            loadLocalPatients()
+        }
+    }
+
+    private fun handleSyncFailure(t: Throwable) {
+        loadLocalPatients()
     }
 
     private fun loadLocalPatients() {
@@ -121,6 +246,7 @@ class MyPatientsActivity : BaseActivity() {
         if (cursor.moveToFirst()) {
             do {
                 val id = cursor.getLong(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_ID))
+                val remoteId = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_PATIENT_ID))
                 val name = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_NAME))
                 val age = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_AGE))
                 val status = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_STATUS))
@@ -134,14 +260,20 @@ class MyPatientsActivity : BaseActivity() {
 
                 uiPatientList.add(
                     PatientUIModel(
-                        id, name, "$age years", status, date, phone, initials,
+                        id, remoteId, name, "$age years", status, date, phone, initials,
                         R.color.blue_primary, gender, medical, hygiene
                     )
                 )
             } while (cursor.moveToNext())
         }
         cursor.close()
-        setupRecyclerView(uiPatientList)
+        
+        // Respect current filter if any
+        if (currentFilter != null) {
+            filterPatients(currentFilter)
+        } else {
+            setupRecyclerView(uiPatientList)
+        }
         updateStats(uiPatientList)
     }
 
@@ -158,7 +290,8 @@ class MyPatientsActivity : BaseActivity() {
                         val remotePatients = response.body()!!.data
                         val filteredList = remotePatients.map { p ->
                             PatientUIModel(
-                                id = p.id.toLongOrNull() ?: 0L,
+                                id = 0L, // Temp
+                                remoteId = p.id,
                                 name = p.full_name ?: "Unknown",
                                 age = "${p.age ?: 0} years",
                                 status = p.status ?: "Active",
@@ -176,7 +309,6 @@ class MyPatientsActivity : BaseActivity() {
                     }
                 }
                 override fun onFailure(call: Call<PatientListResponse>, t: Throwable) {
-                    Toast.makeText(this@MyPatientsActivity, "Network error", Toast.LENGTH_SHORT).show()
                 }
             })
     }
@@ -194,7 +326,8 @@ class MyPatientsActivity : BaseActivity() {
     private fun setupRecyclerView(items: List<PatientUIModel>) {
         val recyclerView = findViewById<RecyclerView>(R.id.rvPatients)
         recyclerView.layoutManager = LinearLayoutManager(this)
-        adapter = PatientCardAdapter(items) { patient ->
+        
+        adapter = PatientCardAdapter(items, { patient ->
             val intent = Intent(this, PatientDetailsActivity::class.java)
             intent.putExtra("full_name", patient.name)
             intent.putExtra("age", patient.age.replace(" years", ""))
@@ -203,13 +336,17 @@ class MyPatientsActivity : BaseActivity() {
             intent.putExtra("oral_hygiene_score", patient.oralHygiene)
             intent.putExtra("PATIENT_ID", patient.id)
             startActivity(intent)
-        }
+        }, { selectionCount ->
+            btnDelete.visibility = if (selectionCount > 0) View.VISIBLE else View.GONE
+        })
+        
         recyclerView.adapter = adapter
         findViewById<TextView>(R.id.tvListHeader).text = "Patient List (${items.size})"
     }
 
     data class PatientUIModel(
         val id: Long,
+        val remoteId: String,
         val name: String,
         val age: String,
         val status: String,

@@ -17,6 +17,7 @@ import retrofit2.Callback
 import retrofit2.Response
 import android.text.method.HideReturnsTransformationMethod
 import android.text.method.PasswordTransformationMethod
+import android.view.autofill.AutofillManager
 
 class DoctorLoginActivity : BaseActivity() {
 
@@ -145,6 +146,9 @@ class DoctorLoginActivity : BaseActivity() {
 
         showLoading(true)
 
+        // Clear existing session
+        getSharedPreferences("UserSession", MODE_PRIVATE).edit().clear().apply()
+
         val request = DoctorLoginRequest(email, password)
         RetrofitClient.instance.loginDoctor(request).enqueue(object : Callback<LoginResponse> {
             override fun onResponse(call: Call<LoginResponse>, response: Response<LoginResponse>) {
@@ -164,31 +168,17 @@ class DoctorLoginActivity : BaseActivity() {
                         editor.putString("full_name", loginResponse.data?.fullName)
                         editor.putString("email", loginResponse.data?.email)
                         editor.putString("specialty", loginResponse.data?.specialty)
+                        editor.putString("clinic_name", loginResponse.data?.clinicName)
 
                         editor.apply()
 
+                        // Notify Autofill Manager of successful login (Google Password Manager)
+                        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                            val autofillManager = getSystemService(AutofillManager::class.java)
+                            autofillManager?.commit()
+                        }
 
-                        androidx.appcompat.app.AlertDialog.Builder(this@DoctorLoginActivity)
-                            .setTitle("Save Login Details")
-                            .setMessage("Do you want to save your email and password for next time?")
-                            .setPositiveButton("Yes") { _, _ ->
-                                val sharedPreferences = getSharedPreferences("DoctorLoginPrefs", MODE_PRIVATE)
-                                val editor = sharedPreferences.edit()
-                                editor.putBoolean("isRemembered", true)
-                                editor.putString("email", email)
-                                editor.putString("password", password)
-                                editor.apply()
-                                navigateToHome()
-                            }
-                            .setNegativeButton("No") { _, _ ->
-                                val sharedPreferences = getSharedPreferences("DoctorLoginPrefs", MODE_PRIVATE)
-                                val editor = sharedPreferences.edit()
-                                editor.clear()
-                                editor.apply()
-                                navigateToHome()
-                            }
-                            .setCancelable(false)
-                            .show()
+                        navigateToHome()
                     } else {
                         Toast.makeText(this@DoctorLoginActivity, loginResponse.message, Toast.LENGTH_LONG).show()
                     }

@@ -15,6 +15,8 @@ class AboutAppActivity : BaseActivity() {
             onBackPressedDispatcher.onBackPressed()
         }
 
+        setupBottomNavigation(-1)
+
         findViewById<View>(R.id.btnFaqs).setOnClickListener {
             startActivity(Intent(this, FaqActivity::class.java))
         }

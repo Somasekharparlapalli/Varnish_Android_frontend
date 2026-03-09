@@ -16,6 +16,7 @@ class TermsOfServiceActivity : BaseActivity() {
         }
 
         setupSections()
+        setupBottomNavigation(-1)
     }
 
     private fun setupSections() {

@@ -64,7 +64,8 @@ class ProfileActivity : BaseActivity() {
         tvSpecialty.text = sessionPrefs.getString("specialty", "Specialty Not Available")
         tvSpecialtyInfo.text = "Specialty: ${sessionPrefs.getString("specialty", "Not Available")}"
         tvLicense.text = "License: ${sessionPrefs.getString("medical_license", "Not Available")}"
-        tvBio.text = "Bio: ${sessionPrefs.getString("bio", "No bio provided.")}"
+        val clinicName = sessionPrefs.getString("clinic_name", "Varnish Dental Clinic")
+        tvBio.text = "Clinic: $clinicName\n\nBio: ${sessionPrefs.getString("bio", "No bio provided.")}"
 
         val imagePath = sessionPrefs.getString("profile_image", "")
         if (!imagePath.isNullOrEmpty()) {
@@ -107,7 +108,8 @@ class ProfileActivity : BaseActivity() {
         tvSpecialty.text = doctor.specialty ?: "No Specialty"
         tvSpecialtyInfo.text = "Specialty: ${doctor.specialty ?: "Not Available"}"
         tvLicense.text = "License: ${doctor.licenseNumber ?: "Not Available"}"
-        tvBio.text = "Bio: ${doctor.bio ?: "No bio provided."}"
+        val clinicName = doctor.clinicName ?: "Varnish Dental Clinic"
+        tvBio.text = "Clinic: $clinicName\n\nBio: ${doctor.bio ?: "No bio provided."}"
 
         if (!doctor.profileImage.isNullOrEmpty()) {
             val imageUrl = if (doctor.profileImage.startsWith("http")) doctor.profileImage else "${RetrofitClient.BASE_URL}${doctor.profileImage}"
@@ -125,6 +127,7 @@ class ProfileActivity : BaseActivity() {
         editor.putString("email", doctor.email)
         editor.putString("doctor_phone", doctor.phone)
         editor.putString("specialty", doctor.specialty)
+        editor.putString("clinic_name", doctor.clinicName)
         editor.putString("medical_license", doctor.licenseNumber)
         editor.putString("bio", doctor.bio)
         editor.putString("profile_image", doctor.profileImage)
@@ -137,12 +140,26 @@ class ProfileActivity : BaseActivity() {
         }
 
         findViewById<View>(R.id.btnEditProfile).setOnClickListener {
-            startActivity(Intent(this, EditProfileActivity::class.java))
+            navigateToEditProfile()
+        }
+
+        findViewById<View>(R.id.btnEditProfileImage).setOnClickListener {
+            navigateToEditProfile()
         }
 
         findViewById<View>(R.id.btnSignOut).setOnClickListener {
             signOut()
         }
+    }
+
+    private fun navigateToEditProfile() {
+        val intent = Intent(this, EditProfileActivity::class.java)
+        intent.putExtra("fullName", tvName.text.toString())
+        intent.putExtra("email", tvEmail.text.toString())
+        intent.putExtra("phone", tvPhone.text.toString())
+        intent.putExtra("specialty", tvSpecialty.text.toString())
+        intent.putExtra("clinicName", sessionPrefs.getString("clinic_name", ""))
+        startActivity(intent)
     }
 
     private fun signOut() {

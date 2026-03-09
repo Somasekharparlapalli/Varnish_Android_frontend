@@ -28,8 +28,10 @@ class EditProfileActivity : BaseActivity() {
     private lateinit var etEmail: EditText
     private lateinit var etPhone: EditText
     private lateinit var etSpecialty: EditText
+    private lateinit var etClinicName: EditText
     private lateinit var etBio: EditText
     private lateinit var ivProfile: ImageView
+    private lateinit var ivProfileIcon: ImageView
 
     private var selectedImageUri: Uri? = null
     private var currentDoctorId: String = ""
@@ -40,6 +42,7 @@ class EditProfileActivity : BaseActivity() {
         uri?.let {
             selectedImageUri = it
             ivProfile.setImageURI(it)
+            ivProfileIcon.visibility = View.GONE
         }
     }
 
@@ -61,6 +64,7 @@ class EditProfileActivity : BaseActivity() {
         etEmail.setText(emailFromIntent)
         etPhone.setText(phoneFromIntent)
         etSpecialty.setText(specialtyFromIntent)
+        etClinicName.setText(intent.getStringExtra("clinicName"))
 
         // Pre-load ID from session as backup
         val sessionPrefs = getSharedPreferences("UserSession", MODE_PRIVATE)
@@ -86,6 +90,7 @@ class EditProfileActivity : BaseActivity() {
                             etEmail.setText(profile.email)
                             etPhone.setText(profile.phone)
                             etSpecialty.setText(profile.specialty)
+                            etClinicName.setText(profile.clinicName ?: "")
                             etBio.setText(profile.bio ?: "")
                             currentLicenseNumber = profile.licenseNumber ?: ""
 
@@ -93,6 +98,7 @@ class EditProfileActivity : BaseActivity() {
                                 Glide.with(this@EditProfileActivity)
                                     .load(imageUrl)
                                     .into(ivProfile)
+                                ivProfileIcon.visibility = View.GONE
                             }
                         }
                     }
@@ -107,10 +113,12 @@ class EditProfileActivity : BaseActivity() {
 
     private fun setupUI() {
         ivProfile = findViewById(R.id.ivProfile)
+        ivProfileIcon = findViewById(R.id.ivProfileIcon)
         etFullName = findViewById(R.id.etFullName)
         etEmail = findViewById(R.id.etEmail)
         etPhone = findViewById(R.id.etPhone)
         etSpecialty = findViewById(R.id.etSpecialty)
+        etClinicName = findViewById(R.id.etClinicName)
         etBio = findViewById(R.id.etBio)
 
         etEmail.isEnabled = false
@@ -123,28 +131,32 @@ class EditProfileActivity : BaseActivity() {
         }
         findViewById<TextView>(R.id.tvChangePhoto).setOnClickListener(changePhotoListener)
         ivProfile.setOnClickListener(changePhotoListener)
+        ivProfileIcon.setOnClickListener(changePhotoListener)
+        findViewById<View>(R.id.btnEditPhotoPencil).setOnClickListener(changePhotoListener)
 
         findViewById<View>(R.id.btnSave).setOnClickListener {
             val fullName = etFullName.text.toString().trim()
             val phone = etPhone.text.toString().trim()
             val specialty = etSpecialty.text.toString().trim()
+            val clinicName = etClinicName.text.toString().trim()
             val bio = etBio.text.toString().trim()
             val email = etEmail.text.toString().trim()
 
             if (fullName.isEmpty()) {
                 Toast.makeText(this, "Please fill required fields", Toast.LENGTH_SHORT).show()
             } else {
-                updateProfile(currentDoctorId, fullName, email, phone, specialty, bio, selectedImageUri)
+                updateProfile(currentDoctorId, fullName, email, phone, specialty, clinicName, bio, selectedImageUri)
             }
         }
     }
 
-    private fun updateProfile(id: String, fullName: String, email: String, phone: String, specialty: String, bio: String, imageUri: Uri?) {
+    private fun updateProfile(id: String, fullName: String, email: String, phone: String, specialty: String, clinicName: String, bio: String, imageUri: Uri?) {
         val idPart = createPartFromString(id.toString())
         val namePart = createPartFromString(fullName)
         val emailPart = createPartFromString(email)
         val phonePart = createPartFromString(phone)
         val specialtyPart = createPartFromString(specialty)
+        val clinicPart = createPartFromString(clinicName)
         val bioPart = createPartFromString(bio)
 
         var imagePart: MultipartBody.Part? = null
@@ -156,7 +168,7 @@ class EditProfileActivity : BaseActivity() {
             }
         }
 
-        RetrofitClient.instance.updateDoctorProfile(idPart, namePart, emailPart, phonePart, specialtyPart, bioPart, imagePart)
+        RetrofitClient.instance.updateDoctorProfile(idPart, namePart, emailPart, phonePart, specialtyPart, clinicPart, bioPart, imagePart)
             .enqueue(object : Callback<ProfileResponse> {
                 override fun onResponse(call: Call<ProfileResponse>, response: Response<ProfileResponse>) {
                     if (response.isSuccessful && response.body() != null) {

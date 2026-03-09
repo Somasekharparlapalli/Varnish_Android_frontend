@@ -22,6 +22,7 @@ class AppInfoActivity : BaseActivity() {
 
         setupFeatures()
         setupActions()
+        setupBottomNavigation(-1)
     }
 
     private fun setupFeatures() {

@@ -260,6 +260,46 @@
                 android:textColorHint="#9E9E9E" />
         </LinearLayout>
 
+        <!-- Clinic Name -->
+        <TextView
+            android:id="@+id/tvClinicLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Clinic Name"
+            android:textColor="#424242"
+            android:layout_marginTop="16dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/specialtyContainer" />
+
+        <LinearLayout
+            android:id="@+id/clinicContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_edit_text"
+            android:gravity="center_vertical"
+            android:padding="12dp"
+            android:layout_marginTop="8dp"
+            app:layout_constraintTop_toBottomOf="@id/tvClinicLabel">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_business"
+                app:tint="#9E9E9E" />
+
+            <EditText
+                android:id="@+id/etClinicName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@null"
+                android:hint="e.g. Satish Dental Clinic"
+                android:inputType="textCapWords"
+                android:layout_marginStart="12dp"
+                android:textSize="16sp"
+                android:textColor="#212121"
+                android:textColorHint="#9E9E9E" />
+        </LinearLayout>
+
         <!-- Password -->
         <TextView
             android:id="@+id/tvPasswordLabel"
@@ -269,7 +309,7 @@
             android:textColor="#424242"
             android:layout_marginTop="16dp"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/specialtyContainer" />
+            app:layout_constraintTop_toBottomOf="@id/clinicContainer" />
 
         <LinearLayout
             android:id="@+id/passwordContainer"

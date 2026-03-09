@@ -17,6 +17,9 @@ import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import de.hdodenhof.circleimageview.CircleImageView
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class DoctorHomeActivity : BaseActivity() {
 
@@ -110,11 +113,14 @@ class DoctorHomeActivity : BaseActivity() {
 
         val fullName = sessionPrefs.getString("full_name", "Doctor") ?: "Doctor"
         val specialty = sessionPrefs.getString("specialty", "Dentist") ?: "Dentist"
+        val clinicName = sessionPrefs.getString("clinic_name", "Varnish Dental Clinic") ?: "Varnish Dental Clinic"
         val profileImage = sessionPrefs.getString("profile_image", "")
 
         val tvGreeting = findViewById<TextView>(R.id.tvGreeting)
         val tvDoctorName = findViewById<TextView>(R.id.tvDoctorName)
         val tvSpecialization = findViewById<TextView>(R.id.tvSpecialization)
+        val tvCurrentDate = findViewById<TextView>(R.id.tvCurrentDate)
+        val tvClinicName = findViewById<TextView>(R.id.tvClinicName)
         val ivProfile = findViewById<CircleImageView>(R.id.ivProfile)
 
         // Set Dynamic Greeting
@@ -125,6 +131,13 @@ class DoctorHomeActivity : BaseActivity() {
         
         // Set Specialty
         tvSpecialization.text = specialty
+
+        // Set Current Date
+        val sdf = SimpleDateFormat("MMMM dd, yyyy", Locale.getDefault())
+        tvCurrentDate.text = sdf.format(Date())
+
+        // Set Clinic Name
+        tvClinicName.text = clinicName
 
         if (!profileImage.isNullOrEmpty()) {
             val imageUrl = if (profileImage.startsWith("http")) {
@@ -207,8 +220,8 @@ class DoctorHomeActivity : BaseActivity() {
 
         configureQuickAction(
             R.id.actionPeptideTypes,
-            getString(R.string.peptide_types),
-            R.drawable.ic_peptide_types_logo,
+            getString(R.string.action_peptide_types),
+            R.drawable.ic_peptide_sparkle,
             R.color.icon_bg_indigo_solid,
             R.color.card_bg_indigo
         )
@@ -219,7 +232,7 @@ class DoctorHomeActivity : BaseActivity() {
 
         configureQuickAction(
             R.id.actionVarnishInfo,
-            getString(R.string.varnish_info),
+            getString(R.string.action_varnish_info),
             R.drawable.ic_shield_white,
             R.color.icon_bg_purple_solid,
             R.color.card_bg_purple
@@ -231,8 +244,8 @@ class DoctorHomeActivity : BaseActivity() {
 
         configureQuickAction(
             R.id.actionScanHistory,
-            getString(R.string.scan_history),
-            R.drawable.ic_history_white,
+            getString(R.string.action_scan_history),
+            R.drawable.ic_description,
             R.color.icon_bg_green_solid,
             R.color.card_bg_green
         )
@@ -243,7 +256,7 @@ class DoctorHomeActivity : BaseActivity() {
 
         configureQuickAction(
             R.id.actionPrevention,
-            getString(R.string.prevention_tips),
+            getString(R.string.action_prevention),
             R.drawable.ic_book_white,
             R.color.icon_bg_orange_solid,
             R.color.card_bg_orange
@@ -255,7 +268,7 @@ class DoctorHomeActivity : BaseActivity() {
 
         configureQuickAction(
             R.id.actionSavedPlans,
-            getString(R.string.saved_plans),
+            getString(R.string.action_saved_plans),
             R.drawable.ic_bookmark_white,
             R.color.icon_bg_pink_solid,
             R.color.card_bg_pink
@@ -273,11 +286,11 @@ class DoctorHomeActivity : BaseActivity() {
         iconBgColorRes: Int,
         cardBgColorRes: Int
     ) {
-        val view = findViewById<View>(viewId)
-        val cardView = view?.findViewById<MaterialCardView>(R.id.cardQuickAction)
-        val tvName = view?.findViewById<TextView>(R.id.tvActionName)
-        val ivIcon = view?.findViewById<ImageView>(R.id.ivActionIcon)
-        val iconContainer = view?.findViewById<FrameLayout>(R.id.iconContainer)
+        val root = findViewById<View>(viewId)
+        val cardView = root as? MaterialCardView
+        val tvName = root?.findViewById<TextView>(R.id.tvActionName)
+        val ivIcon = root?.findViewById<ImageView>(R.id.ivActionIcon)
+        val iconContainer = root?.findViewById<FrameLayout>(R.id.iconContainer)
 
         tvName?.text = title
         ivIcon?.setImageResource(iconRes)

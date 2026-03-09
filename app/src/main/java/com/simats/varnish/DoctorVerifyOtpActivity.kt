@@ -11,7 +11,7 @@ import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 
-class DoctorVerifyOtpActivity : AppCompatActivity() {
+class DoctorVerifyOtpActivity : BaseActivity() {
 
     private lateinit var etOtp: EditText
     private lateinit var etNewPassword: EditText

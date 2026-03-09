@@ -3,8 +3,8 @@
     android:shape="rectangle">
     <gradient
         android:angle="0"
-        android:endColor="@color/bg_header_prevention_start"
-        android:startColor="@color/bg_header_prevention_end" />
+        android:startColor="@color/bg_header_prevention_start"
+        android:endColor="@color/bg_header_prevention_end" />
     <corners
         android:bottomLeftRadius="32dp"
         android:bottomRightRadius="32dp" />

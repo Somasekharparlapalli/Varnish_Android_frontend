@@ -53,10 +53,25 @@
         android:background="#EEEEEE"
         android:layout_below="@id/header"/>
 
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottom_navigation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:background="@android:color/white"
+        app:itemIconSize="22dp"
+        app:itemIconTint="@color/nav_item_selected"
+        app:itemTextColor="@color/nav_item_selected"
+        app:labelVisibilityMode="labeled"
+        android:paddingTop="2dp"
+        android:paddingBottom="4dp"
+        app:menu="@menu/bottom_nav_menu" />
+
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@id/divider"
+        android:layout_above="@id/bottom_navigation"
         android:clipToPadding="false"
         android:paddingBottom="80dp">
 
@@ -163,7 +178,7 @@
         android:id="@+id/fabAction"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
+        android:layout_above="@id/bottom_navigation"
         android:layout_alignParentEnd="true"
         android:layout_margin="24dp"
         app:backgroundTint="#2979FF"

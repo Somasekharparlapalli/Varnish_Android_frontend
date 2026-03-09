@@ -23,7 +23,7 @@
                 android:id="@+id/viewHeader"
                 android:layout_width="match_parent"
                 android:layout_height="220dp"
-                android:background="@color/blue_primary"
+                android:background="@drawable/bg_header_curve"
                 app:layout_constraintTop_toTopOf="parent" />
 
             <ImageView

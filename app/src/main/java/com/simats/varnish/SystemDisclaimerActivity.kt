@@ -4,7 +4,7 @@ import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 
-class SystemDisclaimerActivity : AppCompatActivity() {
+class SystemDisclaimerActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -13,5 +13,7 @@ class SystemDisclaimerActivity : AppCompatActivity() {
         findViewById<View>(R.id.btnBack).setOnClickListener {
             onBackPressedDispatcher.onBackPressed()
         }
+
+        setupBottomNavigation(-1)
     }
 }

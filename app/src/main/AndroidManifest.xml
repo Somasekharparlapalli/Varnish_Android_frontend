@@ -91,6 +91,7 @@
         <activity android:name=".CaseStudiesActivity" />
         <activity android:name=".PreventionTipsActivity" />
         <activity android:name=".RecommendationDetailActivity" />
+        <activity android:name=".ScheduleAppointmentActivity" />
         <activity android:name=".PrivacySettingsActivity" />
         <activity
         android:name=".ScanTeethActivity"

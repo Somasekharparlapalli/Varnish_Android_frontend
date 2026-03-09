@@ -13,6 +13,7 @@ class PrivacySettingsActivity : BaseActivity() {
         setContentView(R.layout.activity_privacy_settings)
 
         setupListeners()
+        setupBottomNavigation(-1)
     }
 
     private fun setupListeners() {

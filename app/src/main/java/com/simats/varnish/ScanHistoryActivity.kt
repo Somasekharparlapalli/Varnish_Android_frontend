@@ -258,26 +258,61 @@ class ScanHistoryActivity : BaseActivity() {
             android.graphics.pdf.PdfDocument.PageInfo.Builder(595, 842, 1).create()
 
         val page = pdfDocument.startPage(pageInfo)
-
         val canvas = page.canvas
 
+        // Header
         canvas.drawText("VARNISH - PATIENT SCAN HISTORY", 50f, 50f, titlePaint)
+        
+        var headerOffset = 80f
+        if (patientId != 0L) {
+            val db = DatabaseHelper(this)
+            val pCursor = db.getPatient(patientId)
+            if (pCursor.moveToFirst()) {
+                val pName = pCursor.getString(pCursor.getColumnIndexOrThrow(DatabaseHelper.COL_NAME))
+                val pId = pCursor.getString(pCursor.getColumnIndexOrThrow(DatabaseHelper.COL_PATIENT_ID))
+                val pAge = pCursor.getString(pCursor.getColumnIndexOrThrow(DatabaseHelper.COL_AGE))
+                val pGender = pCursor.getString(pCursor.getColumnIndexOrThrow(DatabaseHelper.COL_GENDER))
+                val pPhone = pCursor.getString(pCursor.getColumnIndexOrThrow(DatabaseHelper.COL_PHONE)) ?: "N/A"
+                
+                canvas.drawText("PATIENT DETAILS", 50f, headerOffset, titlePaint.apply { textSize = 16f })
+                headerOffset += 25f
+                canvas.drawText("Name: $pName", 50f, headerOffset, textPaint)
+                canvas.drawText("Patient ID: $pId", 300f, headerOffset, textPaint)
+                headerOffset += 20f
+                canvas.drawText("Age: $pAge", 50f, headerOffset, textPaint)
+                canvas.drawText("Gender: $pGender", 150f, headerOffset, textPaint)
+                canvas.drawText("Phone: $pPhone", 300f, headerOffset, textPaint)
+                headerOffset += 30f
+                
+                // Reset title paint for subsequent headers
+                titlePaint.textSize = 24f 
+            }
+            pCursor.close()
+        }
 
-        canvas.drawText("Total Scans: ${scans.size}", 50f, 80f, textPaint)
-
+        canvas.drawText("REPORT SUMMARY", 50f, headerOffset, titlePaint.apply { textSize = 16f })
+        headerOffset += 25f
+        canvas.drawText("Total Scans: ${scans.size}", 50f, headerOffset, textPaint)
+        headerOffset += 20f
+        
         canvas.drawText(
             "Generated on: ${
                 java.text.SimpleDateFormat(
-                    "dd MMM yyyy",
+                    "dd MMM yyyy HH:mm",
                     java.util.Locale.getDefault()
                 ).format(java.util.Date())
             }",
             50f,
-            100f,
+            headerOffset,
             textPaint
         )
+        
+        val sessionPrefs = getSharedPreferences("UserSession", MODE_PRIVATE)
+        val docName = sessionPrefs.getString("full_name", "Doctor")
+        val clinic = sessionPrefs.getString("clinic_name", "Varnish Dental")
+        canvas.drawText("Certified by: Dr. $docName ($clinic)", 50f, headerOffset + 25f, textPaint)
 
-        var yPos = 150f
+        var yPos = headerOffset + 70f
 
         scans.forEachIndexed { index, scan: ScanResult ->
 
@@ -291,7 +326,7 @@ class ScanHistoryActivity : BaseActivity() {
             )
 
             canvas.drawText(
-                "Severity: ${scan.severity} | Confidence: ${scan.confidence}",
+                "Severity: ${scan.severity} | Confidence: ${String.format("%.1f", scan.confidence)}%",
                 50f,
                 yPos + 20f,
                 textPaint

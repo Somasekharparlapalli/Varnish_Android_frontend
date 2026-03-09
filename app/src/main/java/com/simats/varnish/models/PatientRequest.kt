@@ -10,5 +10,5 @@ data class PatientRequest(
     @SerializedName("phone_number") val phone_number: String,
     @SerializedName("medical_history") val medicalHistory: String?,
     @SerializedName("oral_hygiene_score") val oralHygieneScore: String,
-    @SerializedName("doctor_id") val doctorId: Int
+    @SerializedName("doctor_id") val doctorId: String
 )

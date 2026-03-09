@@ -10,6 +10,7 @@
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:layout_marginBottom="64dp"
         android:fillViewport="true">
 
         <LinearLayout
@@ -152,16 +153,19 @@
             </LinearLayout>
 
             <!-- Bottom Button -->
-            <Button
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnLearnMoreVarnish"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="60dp"
                 android:text="Learn About Antimicrobial Varnish"
-                android:background="@drawable/bg_btn_green"
                 android:textColor="#FFFFFF"
                 android:textAllCaps="false"
                 android:textSize="14sp"
+                app:backgroundTint="@null"
+                android:background="@drawable/bg_btn_green"
                 android:layout_marginHorizontal="16dp"
-                android:layout_marginBottom="24dp"/>
+                android:layout_marginBottom="24dp"
+                app:cornerRadius="12dp"/>
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

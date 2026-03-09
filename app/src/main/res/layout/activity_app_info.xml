@@ -1,489 +1,510 @@
-<?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white"
-    android:fillViewport="true">
+    tools:context=".AppInfoActivity">
 
-    <LinearLayout
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:paddingBottom="40dp">
+        android:layout_height="0dp"
+        android:background="#FFFFFF"
+        android:fillViewport="true"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/bottom_navigation">
 
-        <!-- Header -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:padding="24dp"
-            android:gravity="center_vertical">
-            
-            <ImageView
-                android:id="@+id/btnBack"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@drawable/ic_arrow_back"
-                app:tint="#424242"/>
-
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginStart="24dp">
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="App Info &amp; Version"
-                    android:textColor="#212121"
-                    android:textSize="20sp"
-                    android:textStyle="bold"/>
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Application information"
-                    android:textColor="#757575"
-                    android:textSize="12sp"
-                    android:layout_marginTop="2dp"/>
-            </LinearLayout>
-        </LinearLayout>
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="#EEEEEE"/>
-
-        <!-- Logo Section -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:gravity="center"
-            android:layout_marginTop="32dp">
+            android:paddingBottom="40dp">
 
-            <ImageView
-                android:layout_width="72dp"
-                android:layout_height="72dp"
-                android:src="@drawable/ic_app_info_logo"
-                android:elevation="4dp"/> <!-- Shadow/Elevation as in image -->
-            
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="AI Caries Prevention"
-                android:textColor="#424242"
-                android:textSize="18sp"
-                android:textStyle="bold"
-                android:layout_marginTop="16dp"/>
-            
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Antimicrobial Peptide Varnish System"
-                android:textColor="#757575"
-                android:textSize="12sp"
-                android:layout_marginTop="4dp"/>
-        </LinearLayout>
-
-        <!-- Version Info Card -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="@drawable/bg_version_card_blue"
-            android:layout_marginHorizontal="24dp"
-            android:layout_marginTop="24dp"
-            android:padding="20dp">
-            
+            <!-- Header -->
             <LinearLayout
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
+                android:padding="24dp"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:id="@+id/btnBack"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_arrow_back"
+                    app:tint="#424242"/>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginStart="24dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="App Info &amp; Version"
+                        android:textColor="#212121"
+                        android:textSize="20sp"
+                        android:textStyle="bold"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Application information"
+                        android:textColor="#757575"
+                        android:textSize="12sp"
+                        android:layout_marginTop="2dp"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#EEEEEE"/>
+
+            <!-- Logo Section -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:layout_marginTop="32dp">
+
+                <ImageView
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
+                    android:src="@drawable/ic_app_info_logo"
+                    android:elevation="4dp"/> <!-- Shadow/Elevation as in image -->
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="AI Caries Prevention"
+                    android:textColor="#424242"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="16dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Antimicrobial Peptide Varnish System"
+                    android:textColor="#757575"
+                    android:textSize="12sp"
+                    android:layout_marginTop="4dp"/>
+            </LinearLayout>
+
+            <!-- Version Info Card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_version_card_blue"
+                android:layout_marginHorizontal="24dp"
+                android:layout_marginTop="24dp"
+                android:padding="20dp">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_smartphone"
+                        app:tint="#2962FF"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Version Information"
+                        android:textColor="#212121"
+                        android:textStyle="bold"
+                        android:textSize="14sp"
+                        android:layout_marginStart="8dp"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="16dp">
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="App Version"
+                        android:textColor="#616161"
+                        android:textSize="12sp"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="1.0.0"
+                        android:textColor="#212121"
+                        android:textSize="12sp"
+                        android:textStyle="bold"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="8dp">
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Build Number"
+                        android:textColor="#616161"
+                        android:textSize="12sp"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="2026.01.001"
+                        android:textColor="#212121"
+                        android:textSize="12sp"
+                        android:textStyle="bold"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="8dp">
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Release Date"
+                        android:textColor="#616161"
+                        android:textSize="12sp"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="January 29, 2026"
+                        android:textColor="#212121"
+                        android:textSize="12sp"
+                        android:textStyle="bold"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="8dp">
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Platform"
+                        android:textColor="#616161"
+                        android:textSize="12sp"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Web Application"
+                        android:textColor="#212121"
+                        android:textSize="12sp"
+                        android:textStyle="bold"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- About This Application -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="About This Application"
+                android:textColor="#424242"
+                android:textSize="14sp"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="24dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_white_rounded_small"
+                android:padding="20dp"
+                android:layout_marginHorizontal="24dp"
+                android:layout_marginTop="12dp">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="This application is an AI-based system designed to detect dental caries and recommend antimicrobial peptide varnish treatments for prevention. Developed as part of a final year academic project, it combines advanced machine learning algorithms with clinical dental care practices to provide healthcare professionals with accurate diagnostic support and treatment recommendations."
+                    android:textColor="#616161"
+                    android:textSize="12sp"
+                    android:lineSpacingExtra="4dp"/>
+            </LinearLayout>
+
+            <!-- Key Features -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Key Features"
+                android:textColor="#424242"
+                android:textSize="14sp"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="24dp"/>
+
+            <!-- Features List -->
+            <!-- 1. AI-Powered Detection -->
+            <include layout="@layout/item_feature_app_info"
+                android:id="@+id/feature1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"/>
+
+            <!-- 2. Peptide Varnish -->
+            <include layout="@layout/item_feature_app_info"
+                android:id="@+id/feature2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"/>
+
+            <!-- 3. Patient Management -->
+            <include layout="@layout/item_feature_app_info"
+                android:id="@+id/feature3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"/>
+
+            <!-- 4. Secure & Compliant -->
+            <include layout="@layout/item_feature_app_info"
+                android:id="@+id/feature4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"/>
+
+            <!-- Technical Information -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Technical Information"
+                android:textColor="#424242"
+                android:textSize="14sp"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="24dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_white_card_border"
+                android:padding="20dp"
+                android:orientation="vertical"
+                android:layout_marginHorizontal="24dp"
+                android:layout_marginTop="12dp">
+
+                <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <TextView android:text="Framework" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#616161"/>
+                    <TextView android:text="React + TypeScript" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#212121" android:textStyle="bold"/>
+                </LinearLayout>
+                <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+                    <TextView android:text="UI Library" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#616161"/>
+                    <TextView android:text="Tailwind CSS" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#212121" android:textStyle="bold"/>
+                </LinearLayout>
+                <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+                    <TextView android:text="AI Model" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#616161"/>
+                    <TextView android:text="Deep Learning CNN" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#212121" android:textStyle="bold"/>
+                </LinearLayout>
+                <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+                    <TextView android:text="Database" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#616161"/>
+                    <TextView android:text="Encrypted Storage" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#212121" android:textStyle="bold"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Project Information -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Project Information"
+                android:textColor="#424242"
+                android:textSize="14sp"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="24dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_white_card_border"
+                android:padding="20dp"
+                android:orientation="vertical"
+                android:layout_marginHorizontal="24dp"
+                android:layout_marginTop="12dp">
+
+                <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <TextView android:text="Project Type" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#616161"/>
+                    <TextView android:text="Final Year Academic Project" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#212121" android:textStyle="bold"/>
+                </LinearLayout>
+                <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+                    <TextView android:text="Institution" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#616161"/>
+                    <TextView android:text="University Research" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#212121" android:textStyle="bold"/>
+                </LinearLayout>
+                <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+                    <TextView android:text="Category" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#616161"/>
+                    <TextView android:text="Healthcare Technology" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#212121" android:textStyle="bold"/>
+                </LinearLayout>
+                <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+                    <TextView android:text="License" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#616161"/>
+                    <TextView android:text="Academic Use" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#212121" android:textStyle="bold"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Credits -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Credits &amp; Acknowledgments"
+                android:textColor="#424242"
+                android:textSize="14sp"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="24dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_white_card_border"
+                android:padding="20dp"
+                android:layout_marginHorizontal="24dp"
+                android:layout_marginTop="12dp">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="This project was developed with guidance from healthcare professionals and academic advisors. Special thanks to all contributors who helped make this application possible."
+                    android:textColor="#616161"
+                    android:textSize="12sp"
+                    android:lineSpacingExtra="4dp"/>
+            </LinearLayout>
+
+            <!-- Contact & Support -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Contact &amp; Support"
+                android:textColor="#424242"
+                android:textSize="14sp"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="24dp"/>
+
+            <!-- Support Email -->
+            <LinearLayout
+                android:id="@+id/btnEmailSupport"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:background="@drawable/bg_white_card_border"
+                android:layout_marginHorizontal="24dp"
+                android:layout_marginTop="12dp"
+                android:padding="16dp"
+                android:clickable="true"
+                android:focusable="true"
                 android:gravity="center_vertical">
                 <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:src="@drawable/ic_smartphone"
-                    app:tint="#2962FF"/>
-                <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_email_blue_outline"
+                    android:padding="8dp"
+                    android:background="@drawable/bg_blue_light_circle"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Version Information"
-                    android:textColor="#212121"
-                    android:textStyle="bold"
-                    android:textSize="14sp"
-                    android:layout_marginStart="8dp"/>
+                    android:orientation="vertical"
+                    android:layout_marginStart="16dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Email Support"
+                        android:textColor="#424242"
+                        android:textStyle="bold"
+                        android:textSize="12sp"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="support@aicariesprevention.com"
+                        android:textColor="#757575"
+                        android:textSize="12sp"
+                        android:layout_marginTop="2dp"/>
+                </LinearLayout>
             </LinearLayout>
 
+            <!-- Website -->
             <LinearLayout
+                android:id="@+id/btnWebsite"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:layout_marginTop="16dp">
-                <TextView
-                    android:layout_width="0dp"
+                android:background="@drawable/bg_white_card_border"
+                android:layout_marginHorizontal="24dp"
+                android:layout_marginTop="12dp"
+                android:padding="16dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical">
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_website_green"
+                    android:padding="8dp"
+                    android:background="@drawable/bg_green_light_circle"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="App Version"
-                    android:textColor="#616161"
-                    android:textSize="12sp"/>
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="1.0.0"
-                    android:textColor="#212121"
-                    android:textSize="12sp"
-                    android:textStyle="bold"/>
+                    android:orientation="vertical"
+                    android:layout_marginStart="16dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Website"
+                        android:textColor="#424242"
+                        android:textStyle="bold"
+                        android:textSize="12sp"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="www.aicariesprevention.com"
+                        android:textColor="#757575"
+                        android:textSize="12sp"
+                        android:layout_marginTop="2dp"/>
+                </LinearLayout>
             </LinearLayout>
 
-             <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginTop="8dp">
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Build Number"
-                    android:textColor="#616161"
-                    android:textSize="12sp"/>
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="2026.01.001"
-                    android:textColor="#212121"
-                    android:textSize="12sp"
-                    android:textStyle="bold"/>
-            </LinearLayout>
-
-             <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginTop="8dp">
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Release Date"
-                    android:textColor="#616161"
-                    android:textSize="12sp"/>
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="January 29, 2026"
-                    android:textColor="#212121"
-                    android:textSize="12sp"
-                    android:textStyle="bold"/>
-            </LinearLayout>
-
-             <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginTop="8dp">
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Platform"
-                    android:textColor="#616161"
-                    android:textSize="12sp"/>
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Web Application"
-                    android:textColor="#212121"
-                    android:textSize="12sp"
-                    android:textStyle="bold"/>
-            </LinearLayout>
-        </LinearLayout>
-
-        <!-- About This Application -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="About This Application"
-            android:textColor="#424242"
-            android:textSize="14sp"
-            android:layout_marginStart="24dp"
-            android:layout_marginTop="24dp"/>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_white_rounded_small"
-            android:padding="20dp"
-            android:layout_marginHorizontal="24dp"
-            android:layout_marginTop="12dp">
-             <!-- Using bg_white_rounded_small or similar, assuming creates border -->
-             <!-- Need border. Will use bg_white_card_border if available, otherwise bg_input_field -->
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="This application is an AI-based system designed to detect dental caries and recommend antimicrobial peptide varnish treatments for prevention. Developed as part of a final year academic project, it combines advanced machine learning algorithms with clinical dental care practices to provide healthcare professionals with accurate diagnostic support and treatment recommendations."
-                android:textColor="#616161"
-                android:textSize="12sp"
-                android:lineSpacingExtra="4dp"/>
-        </LinearLayout>
-
-        <!-- Key Features -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Key Features"
-            android:textColor="#424242"
-            android:textSize="14sp"
-            android:layout_marginStart="24dp"
-            android:layout_marginTop="24dp"/>
-
-        <!-- Features List -->
-        <!-- 1. AI-Powered Detection -->
-        <include layout="@layout/item_feature_app_info"
-            android:id="@+id/feature1"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"/>
-            
-        <!-- 2. Peptide Varnish -->
-        <include layout="@layout/item_feature_app_info"
-            android:id="@+id/feature2"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"/>
-
-        <!-- 3. Patient Management -->
-        <include layout="@layout/item_feature_app_info"
-            android:id="@+id/feature3"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"/>
-
-        <!-- 4. Secure & Compliant -->
-        <include layout="@layout/item_feature_app_info"
-            android:id="@+id/feature4"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"/>
-
-        <!-- Technical Information -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Technical Information"
-            android:textColor="#424242"
-            android:textSize="14sp"
-            android:layout_marginStart="24dp"
-            android:layout_marginTop="24dp"/>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-             android:background="@drawable/bg_white_card_border"
-            android:padding="20dp"
-            android:orientation="vertical"
-            android:layout_marginHorizontal="24dp"
-            android:layout_marginTop="12dp">
-
-            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
-                <TextView android:text="Framework" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#616161"/>
-                <TextView android:text="React + TypeScript" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#212121" android:textStyle="bold"/>
-            </LinearLayout>
-             <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
-                <TextView android:text="UI Library" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#616161"/>
-                <TextView android:text="Tailwind CSS" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#212121" android:textStyle="bold"/>
-            </LinearLayout>
-             <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
-                <TextView android:text="AI Model" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#616161"/>
-                <TextView android:text="Deep Learning CNN" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#212121" android:textStyle="bold"/>
-            </LinearLayout>
-             <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
-                <TextView android:text="Database" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#616161"/>
-                <TextView android:text="Encrypted Storage" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#212121" android:textStyle="bold"/>
-            </LinearLayout>
-        </LinearLayout>
-
-        <!-- Project Information -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Project Information"
-            android:textColor="#424242"
-            android:textSize="14sp"
-            android:layout_marginStart="24dp"
-            android:layout_marginTop="24dp"/>
-
-         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-             android:background="@drawable/bg_white_card_border"
-            android:padding="20dp"
-            android:orientation="vertical"
-            android:layout_marginHorizontal="24dp"
-            android:layout_marginTop="12dp">
-
-            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
-                <TextView android:text="Project Type" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#616161"/>
-                <TextView android:text="Final Year Academic Project" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#212121" android:textStyle="bold"/>
-            </LinearLayout>
-             <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
-                <TextView android:text="Institution" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#616161"/>
-                <TextView android:text="University Research" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#212121" android:textStyle="bold"/>
-            </LinearLayout>
-             <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
-                <TextView android:text="Category" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#616161"/>
-                <TextView android:text="Healthcare Technology" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#212121" android:textStyle="bold"/>
-            </LinearLayout>
-             <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
-                <TextView android:text="License" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#616161"/>
-                <TextView android:text="Academic Use" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#212121" android:textStyle="bold"/>
-            </LinearLayout>
-        </LinearLayout>
-
-        <!-- Credits -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Credits &amp; Acknowledgments"
-            android:textColor="#424242"
-            android:textSize="14sp"
-            android:layout_marginStart="24dp"
-            android:layout_marginTop="24dp"/>
-        
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_white_card_border"
-            android:padding="20dp"
-            android:layout_marginHorizontal="24dp"
-            android:layout_marginTop="12dp">
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="This project was developed with guidance from healthcare professionals and academic advisors. Special thanks to all contributors who helped make this application possible."
-                android:textColor="#616161"
-                android:textSize="12sp"
-                android:lineSpacingExtra="4dp"/>
-        </LinearLayout>
-
-        <!-- Contact & Support -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Contact &amp; Support"
-            android:textColor="#424242"
-            android:textSize="14sp"
-            android:layout_marginStart="24dp"
-            android:layout_marginTop="24dp"/>
-
-        <!-- Support Email -->
-        <LinearLayout
-            android:id="@+id/btnEmailSupport"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:background="@drawable/bg_white_card_border"
-            android:layout_marginHorizontal="24dp"
-            android:layout_marginTop="12dp"
-            android:padding="16dp"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center_vertical">
-            <ImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:src="@drawable/ic_email_blue_outline"
-                android:padding="8dp"
-                android:background="@drawable/bg_blue_light_circle"/>
-            
+            <!-- Footer -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:layout_marginStart="16dp">
+                android:gravity="center"
+                android:layout_marginTop="32dp">
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Email Support"
-                    android:textColor="#424242"
-                    android:textStyle="bold"
-                    android:textSize="12sp"/>
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="support@aicariesprevention.com"
+                    android:text="© 2026 AI Caries Prevention. All rights reserved."
                     android:textColor="#757575"
-                    android:textSize="12sp"
+                    android:textSize="10sp"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="For academic and research purposes"
+                    android:textColor="#9E9E9E"
+                    android:textSize="10sp"
                     android:layout_marginTop="2dp"/>
             </LinearLayout>
-        </LinearLayout>
 
-        <!-- Website -->
-        <LinearLayout
-            android:id="@+id/btnWebsite"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:background="@drawable/bg_white_card_border"
-            android:layout_marginHorizontal="24dp"
-            android:layout_marginTop="12dp"
-            android:padding="16dp"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center_vertical">
-            <ImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:src="@drawable/ic_website_green"
-                android:padding="8dp"
-                android:background="@drawable/bg_green_light_circle"/>
-            
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginStart="16dp">
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Website"
-                    android:textColor="#424242"
-                    android:textStyle="bold"
-                    android:textSize="12sp"/>
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="www.aicariesprevention.com"
-                    android:textColor="#757575"
-                    android:textSize="12sp"
-                    android:layout_marginTop="2dp"/>
-            </LinearLayout>
         </LinearLayout>
+    </ScrollView>
 
-        <!-- Footer -->
-         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:layout_marginTop="32dp">
-             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="© 2026 AI Caries Prevention. All rights reserved."
-                android:textColor="#757575"
-                android:textSize="10sp"/>
-             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="For academic and research purposes"
-                android:textColor="#9E9E9E"
-                android:textSize="10sp"
-                android:layout_marginTop="2dp"/>
-        </LinearLayout>
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottom_navigation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FFFFFF"
+        app:itemIconSize="22dp"
+        app:itemIconTint="@color/nav_item_selected"
+        app:itemTextColor="@color/nav_item_selected"
+        app:labelVisibilityMode="labeled"
+        android:paddingTop="2dp"
+        android:paddingBottom="4dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:menu="@menu/bottom_nav_menu" />
 
-    </LinearLayout>
-</ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

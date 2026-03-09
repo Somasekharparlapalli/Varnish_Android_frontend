@@ -6,7 +6,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.simats.varnish.R
 
-class GenerateReportActivity : AppCompatActivity() {
+class GenerateReportActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -19,7 +19,16 @@ class GenerateReportActivity : AppCompatActivity() {
         val riskLevel = intent.getStringExtra("RISK_LEVEL") ?: "N/A"
         val toothType = intent.getStringExtra("TOOTH_TYPE") ?: "N/A"
         val affectedArea = intent.getStringExtra("AFFECTED_AREA") ?: "N/A"
-        val confidence = intent.getStringExtra("CONFIDENCE") ?: "N/A"
+        val rawConfidence = intent.getSerializableExtra("CONFIDENCE")
+        val confidence = when(rawConfidence) {
+            is Double -> "${String.format("%.1f", rawConfidence)}%"
+            is Float -> "${String.format("%.1f", rawConfidence)}%"
+            is String -> if (rawConfidence.isEmpty()) "N/A" else if (rawConfidence.contains("%")) rawConfidence else "$rawConfidence%"
+            else -> {
+                val d = intent.getDoubleExtra("CONFIDENCE", -1.0)
+                if (d != -1.0) "${String.format("%.1f", d)}%" else "N/A"
+            }
+        }
         val imagePath = intent.getStringExtra("IMAGE_PATH")
         val scanId = intent.getLongExtra("SCAN_ID", -1L)
         val recommendations = intent.getStringExtra("RECOMMENDATIONS")
@@ -131,13 +140,42 @@ class GenerateReportActivity : AppCompatActivity() {
                 val customId = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_PATIENT_ID))
                 val age = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_AGE))
                 val gender = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_GENDER))
+                val phone = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_PHONE)) ?: "N/A"
+                val medicalHistory = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_MEDICAL_HISTORY)) ?: "None"
+                val oralHygiene = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_ORAL_HYGIENE)) ?: "N/A"
                 
                 findViewById<android.widget.TextView>(R.id.tvPatientName).text = name
                 findViewById<android.widget.TextView>(R.id.tvPatientID).text = "ID: $customId"
                 findViewById<android.widget.TextView>(R.id.tvPatientAgeGender).text = "Age: $age | Gender: $gender"
+                findViewById<android.widget.TextView>(R.id.tvPatientPhone).text = "Phone: $phone"
+                findViewById<android.widget.TextView>(R.id.tvPatientMedicalHistory).text = if (medicalHistory.isEmpty()) "None recorded" else medicalHistory
+                findViewById<android.widget.TextView>(R.id.tvPatientHygiene).text = oralHygiene
+                findViewById<android.widget.LinearLayout>(R.id.layoutPatientHeader).visibility = android.view.View.VISIBLE
             }
             cursor.close()
+        } else {
+            findViewById<android.widget.TextView>(R.id.tvPatientName).text = "No Linked Patient"
+            findViewById<android.widget.TextView>(R.id.tvPatientID).text = "PID: UNKNOWN"
         }
+        
+        findViewById<android.widget.TextView>(R.id.tvConfidence).text = confidence
+        val tvScoreValue = findViewById<android.widget.TextView>(R.id.tvScore)
+        if (tvScoreValue != null) {
+             tvScoreValue.text = if (confidence != "N/A") confidence else "85%"
+        }
+
+        // Load Doctor/Clinic Info (Certification Footer)
+        val sessionPrefs = getSharedPreferences("UserSession", MODE_PRIVATE)
+        val doctorName = sessionPrefs.getString("full_name", "Dr. Varnish User")
+        val specialty = sessionPrefs.getString("specialty", "Dental Professional")
+        val clinicName = sessionPrefs.getString("clinic_name", "Varnish Dental Clinic")
+
+        findViewById<android.widget.TextView>(R.id.tvDoctorName).text = doctorName
+        findViewById<android.widget.TextView>(R.id.tvDoctorSpecialty).text = specialty
+        findViewById<android.widget.TextView>(R.id.tvClinicName).text = clinicName
+        
+        val dateFormat = java.text.SimpleDateFormat("MMMM dd, yyyy", java.util.Locale.getDefault())
+        findViewById<android.widget.TextView>(R.id.tvReportDate).text = "Report Date: ${dateFormat.format(java.util.Date())}"
 
         // Load Image
         if (!imagePath.isNullOrEmpty()) {
@@ -156,7 +194,43 @@ class GenerateReportActivity : AppCompatActivity() {
         }
 
         findViewById<ImageView>(R.id.btnShare).setOnClickListener {
-            shareReport(condition, description)
+            generatePdfAndShare()
+        }
+    }
+
+    private fun generatePdfAndShare() {
+        val scrollView = findViewById<android.widget.ScrollView>(R.id.scrollView)
+        if (scrollView == null) return
+
+        Toast.makeText(this, "Preparing PDF to share...", Toast.LENGTH_SHORT).show()
+
+        // Create PDF
+        val pdfDocument = android.graphics.pdf.PdfDocument()
+        val childView = scrollView.getChildAt(0)
+        val height = childView.height
+        val width = childView.width
+        
+        val pageInfo = android.graphics.pdf.PdfDocument.PageInfo.Builder(width, height, 1).create()
+        val page = pdfDocument.startPage(pageInfo)
+        
+        childView.draw(page.canvas)
+        pdfDocument.finishPage(page)
+
+        val fileName = "Varnish_Report_${System.currentTimeMillis()}.pdf"
+        val cacheFile = java.io.File(cacheDir, fileName)
+        
+        try {
+            java.io.FileOutputStream(cacheFile).use { outputStream ->
+                pdfDocument.writeTo(outputStream)
+            }
+            
+            val uri = androidx.core.content.FileProvider.getUriForFile(this, "$packageName.fileprovider", cacheFile)
+            sharePdfFile(uri)
+        } catch (e: Exception) {
+            e.printStackTrace()
+            Toast.makeText(this, "Sharing failed: ${e.message}", Toast.LENGTH_SHORT).show()
+        } finally {
+            pdfDocument.close()
         }
     }
 
@@ -201,7 +275,7 @@ class GenerateReportActivity : AppCompatActivity() {
                     androidx.appcompat.app.AlertDialog.Builder(this)
                         .setTitle("Report Downloaded")
                         .setMessage("Your report has been saved to the Downloads folder.")
-                        .setPositiveButton("Share") { _, _ -> sharePdfFile(uri) }
+                        .setPositiveButton("Share") { _, _ -> sharePdfFile(it) }
                         .setNegativeButton("Close", null)
                         .show()
                 }
@@ -223,14 +297,6 @@ class GenerateReportActivity : AppCompatActivity() {
         }
     }
 
-    private fun shareReport(title: String, desc: String) {
-        // Text-based fallback share
-        val shareIntent = android.content.Intent(android.content.Intent.ACTION_SEND)
-        shareIntent.type = "text/plain"
-        val shareBody = "VARNISH DENTAL REPORT\nCondition: $title\nSummary: $desc"
-        shareIntent.putExtra(android.content.Intent.EXTRA_TEXT, shareBody)
-        startActivity(android.content.Intent.createChooser(shareIntent, "Share Report Info"))
-    }
 
     private fun sharePdfFile(uri: android.net.Uri) {
         val shareIntent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {

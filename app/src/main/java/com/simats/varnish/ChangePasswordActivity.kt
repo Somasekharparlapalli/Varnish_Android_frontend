@@ -33,6 +33,7 @@ class ChangePasswordActivity : BaseActivity() {
 
         initViews()
         setupListeners()
+        setupBottomNavigation(-1)
     }
 
     private fun initViews() {

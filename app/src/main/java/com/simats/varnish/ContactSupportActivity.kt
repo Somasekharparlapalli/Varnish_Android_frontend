@@ -25,9 +25,11 @@ class ContactSupportActivity : BaseActivity() {
              Toast.makeText(this, "Starting Live Chat...", Toast.LENGTH_SHORT).show()
         }
         
-         findViewById<android.view.View>(R.id.btnCallUs).setOnClickListener {
+        findViewById<android.view.View>(R.id.btnCallUs).setOnClickListener {
              Toast.makeText(this, "Calling Support...", Toast.LENGTH_SHORT).show()
         }
+
+        setupBottomNavigation(-1)
     }
 
     private fun handleSendMessage() {

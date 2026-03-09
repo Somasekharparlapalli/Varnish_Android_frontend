@@ -49,6 +49,7 @@ interface ApiService {
         @Part("email") email: RequestBody,
         @Part("phone_number") phone: RequestBody,
         @Part("specialty") specialty: RequestBody,
+        @Part("clinic_name") clinicName: RequestBody,
         @Part("bio") bio: RequestBody,
         @Part profile_image: MultipartBody.Part?
     ): Call<ProfileResponse>
@@ -76,7 +77,7 @@ interface ApiService {
 
     @GET("patients")
     fun getPatients(
-        @Query("doctor_id") doctorId: Int
+        @Query("doctor_id") doctorId: String? = null
     ): Call<PatientListResponse>
 
     @DELETE("delete_patient/{patient_id}")

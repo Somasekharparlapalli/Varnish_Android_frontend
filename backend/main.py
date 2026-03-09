@@ -176,6 +176,7 @@ def startup_db():
             phone VARCHAR(15),
             medical_license_number VARCHAR(50),
             specialty VARCHAR(100),
+            clinic_name VARCHAR(150),
             profile_image VARCHAR(255),
             bio TEXT,
             created_at DATETIME DEFAULT CURRENT_TIMESTAMP
@@ -214,6 +215,7 @@ def startup_db():
             ("phone", "VARCHAR(15)"),
             ("medical_license_number", "VARCHAR(50)"),
             ("specialty", "VARCHAR(100)"),
+            ("clinic_name", "VARCHAR(150)"),
             ("profile_image", "VARCHAR(255)"),
             ("bio", "TEXT")
         ]
@@ -309,6 +311,7 @@ class RegisterModel(BaseModel):
     phone: str
     medicalLicenseNumber: str
     specialty: str
+    clinicName: Optional[str] = "Varnish Dental Clinic"
     password: constr(min_length=6)
     confirmPassword: constr(min_length=6)
 
@@ -362,6 +365,7 @@ def register(user: RegisterModel):
             phone VARCHAR(15),
             medical_license_number VARCHAR(50),
             specialty VARCHAR(100),
+            clinic_name VARCHAR(150),
             profile_image VARCHAR(255),
             bio TEXT,
             created_at DATETIME DEFAULT CURRENT_TIMESTAMP
@@ -372,6 +376,7 @@ def register(user: RegisterModel):
             ("phone", "VARCHAR(15)"),
             ("medical_license_number", "VARCHAR(50)"),
             ("specialty", "VARCHAR(100)"),
+            ("clinic_name", "VARCHAR(150)"),
             ("profile_image", "VARCHAR(255)"),
             ("bio", "TEXT")
         ]
@@ -391,10 +396,10 @@ def register(user: RegisterModel):
 
         cursor.execute("""
         INSERT INTO doctor_register
-        (full_name, email, password, phone, medical_license_number, specialty)
-        VALUES (%s,%s,%s,%s,%s,%s)
+        (full_name, email, password, phone, medical_license_number, specialty, clinic_name)
+        VALUES (%s,%s,%s,%s,%s,%s,%s)
         """, (user.fullName, user.email, user.password, user.phone,
-              user.medicalLicenseNumber, user.specialty))
+              user.medicalLicenseNumber, user.specialty, user.clinicName))
 
         conn.commit()
         return {"status": True, "message": "Registered successfully"}
@@ -448,6 +453,7 @@ def get_doctor_profile(email: str = Form(...)):
         doctor["medical_license_number"] = doctor.get("medical_license_number") or ""
         doctor["bio"] = doctor.get("bio") or ""
         doctor["specialty"] = doctor.get("specialty") or "Dentist"
+        doctor["clinic_name"] = doctor.get("clinic_name") or "Varnish Dental Clinic"
         doctor["full_name"] = doctor.get("full_name") or "Doctor Name"
 
         # Rename fields for Android app consistency
@@ -473,6 +479,7 @@ async def update_doctor_profile(
     email: str = Form(...),
     phone_number: str = Form(...),
     specialty: str = Form(...),
+    clinic_name: str = Form(...),
     bio: str = Form(...),
     profile_image: Optional[UploadFile] = File(None)
 ):
@@ -508,6 +515,9 @@ async def update_doctor_profile(
         if specialty:
             update_fields.append("specialty=%s")
             params.append(specialty)
+        if clinic_name:
+            update_fields.append("clinic_name=%s")
+            params.append(clinic_name)
         if bio:
             update_fields.append("bio=%s")
             params.append(bio)
@@ -690,10 +700,28 @@ def get_patients(doctor_id: Optional[str] = None):
     cursor = conn.cursor(dictionary=True)
     try:
         if doctor_id:
-            cursor.execute("SELECT * FROM patients WHERE doctor_id=%s ORDER BY created_at DESC", (doctor_id,))
+            # Show patients for this doctor OR patients not yet assigned to any doctor (NULL)
+            cursor.execute("""
+                SELECT * FROM patients 
+                WHERE doctor_id=%s OR doctor_id IS NULL OR doctor_id = ''
+                ORDER BY created_at DESC
+            """, (doctor_id,))
         else:
             cursor.execute("SELECT * FROM patients ORDER BY created_at DESC")
+        
         data = cursor.fetchall()
+        
+        # Format for Android: Map 'created_at' to 'dateAdded' string
+        for patient in data:
+            if 'created_at' in patient and patient['created_at']:
+                # Format to a readable string like "Mar 07, 2026"
+                if isinstance(patient['created_at'], datetime):
+                    patient['dateAdded'] = patient['created_at'].strftime("%b %d, %Y")
+                else:
+                    patient['dateAdded'] = str(patient['created_at'])
+            else:
+                patient['dateAdded'] = "Unknown"
+
         return {"status": True, "count": len(data), "data": data}
     except Exception as e:
         import traceback

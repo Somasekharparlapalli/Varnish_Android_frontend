@@ -40,6 +40,7 @@ class LanguageSelectionActivity : BaseActivity() {
         }
         
         updateCurrentLanguageText()
+        setupBottomNavigation(-1)
     }
 
     private fun setupUI() {

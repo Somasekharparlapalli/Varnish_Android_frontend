@@ -11,7 +11,7 @@ import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 
-class EditPatientActivity : AppCompatActivity() {
+class EditPatientActivity : BaseActivity() {
 
     private var patientId: Long = -1
     private var currentCustomPatientId: String = ""
