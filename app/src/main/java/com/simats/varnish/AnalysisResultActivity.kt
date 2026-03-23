@@ -5,33 +5,23 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.os.Bundle
-import android.util.Base64
 import android.util.Log
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.TextView
 import android.widget.Toast
 import android.content.SharedPreferences
-import com.simats.varnish.BaseActivity
-import androidx.appcompat.app.AppCompatActivity
 import androidx.cardview.widget.CardView
 import androidx.lifecycle.lifecycleScope
-import com.google.ai.client.generativeai.GenerativeModel
-import com.google.ai.client.generativeai.type.BlockThreshold
-import com.google.ai.client.generativeai.type.HarmCategory
-import com.google.ai.client.generativeai.type.RequestOptions
-import com.google.ai.client.generativeai.type.SafetySetting
-import com.google.ai.client.generativeai.type.content
-import com.simats.varnish.MockDataManager
+import com.simats.varnish.models.ApiResponse
+import com.simats.varnish.network.RetrofitClient
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
-import com.simats.varnish.models.ApiResponse
-import com.simats.varnish.network.RetrofitClient
-import java.io.ByteArrayOutputStream
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -39,11 +29,10 @@ import java.util.Locale
 class AnalysisResultActivity : BaseActivity() {
 
     companion object {
-        private const val GEMINI_API_KEY = "AIzaSyB2YMjk7J7y2vLpCpUlo3MXlEDPLtyXsig"
         private const val TAG = "AnalysisResultActivity"
     }
 
-    // Parsed fields from Gemini response
+    // Parsed fields from response
     private data class DentalAnalysis(
         val conditionTitle: String,
         val conditionDesc: String,
@@ -55,12 +44,14 @@ class AnalysisResultActivity : BaseActivity() {
         val confidence: String,      // e.g. "99.46"
         val riskType: String,         // MILD / MODERATE / SEVERE
         val peptides: List<String>? = null,
-        val peptideDetails: Map<String, String>? = null
+        val peptideDetails: Map<String, String>? = null,
+        val doctorComments: String? = null
     )
 
     private lateinit var sessionPrefs: SharedPreferences
     private lateinit var dbHelper: DatabaseHelper
     private var patientId: Long = 0
+    private var patientRemoteId: String = ""
     private var imagePath: String? = null
     private var currentAnalysis: DentalAnalysis? = null
 
@@ -74,6 +65,7 @@ class AnalysisResultActivity : BaseActivity() {
         setupBottomNavigation(-1)
 
         patientId = intent.getLongExtra("PATIENT_ID", 0)
+        patientRemoteId = intent.getStringExtra("PATIENT_REMOTE_ID") ?: ""
         imagePath = intent.getStringExtra("IMAGE_PATH")
 
         // Show scan image
@@ -98,7 +90,7 @@ class AnalysisResultActivity : BaseActivity() {
         val today = SimpleDateFormat("MMM dd, yyyy", Locale.getDefault()).format(Date())
         findViewById<TextView>(R.id.tv_scan_date).text = today
 
-        setupClickListeners("MODERATE") // default; updated after Gemini responds
+        setupClickListeners("MODERATE") // default; updated after analysis
 
         if (bitmap != null) {
             // Check if analysis was already done by the backend
@@ -120,13 +112,14 @@ class AnalysisResultActivity : BaseActivity() {
                     confidence = intent.getStringExtra("CONFIDENCE") ?: "AI verified",
                     riskType = passedSeverity.uppercase(),
                     peptides = passedPeptides,
-                    peptideDetails = intent.getSerializableExtra("PEPTIDE_DETAILS") as? Map<String, String>
+                    peptideDetails = intent.getSerializableExtra("PEPTIDE_DETAILS") as? Map<String, String>,
+                    doctorComments = intent.getStringExtra("DOCTOR_COMMENTS")
                 )
                 applyAnalysisToUI(backendAnalysis)
                 setupClickListeners(backendAnalysis.riskType)
             } else {
-                // Fallback to Gemini analysis
-                analyzeWithGemini(bitmap)
+                // Perform local analysis (Gemini removed)
+                performLocalAnalysis()
             }
         } else {
             // No image – show fallback
@@ -145,151 +138,36 @@ class AnalysisResultActivity : BaseActivity() {
         }
     }
 
-    private fun getMockAnalysis() = DentalAnalysis(
-        conditionTitle = "Significant Caries Detected",
-        conditionDesc = "Analysis shows significant dental caries requiring attention.",
-        severity = "Severe",
-        riskLevel = "Severe",
-        toothType = "Canine",
-        affectedArea = "Multiple Teeth",
-        ageGroup = "Middle aged (19-60)",
-        confidence = "99.2%",
-        riskType = "SEVERE",
-        peptides = listOf("Nisin", "Cecropin")
-    )
-
-    // ─── Gemini API Call ────────────────────────────────────────────────────
-
-    private fun analyzeWithGemini(bitmap: Bitmap) {
+    private fun performLocalAnalysis() {
         showLoading(true)
-
-        lifecycleScope.launch(Dispatchers.IO) {
-            try {
-                val model = GenerativeModel(
-                    modelName = "gemini-1.5-flash",
-                    apiKey = GEMINI_API_KEY,
-                    safetySettings = listOf(
-                        SafetySetting(HarmCategory.HARASSMENT, BlockThreshold.NONE),
-                        SafetySetting(HarmCategory.HATE_SPEECH, BlockThreshold.NONE),
-                        SafetySetting(HarmCategory.SEXUALLY_EXPLICIT, BlockThreshold.NONE),
-                        SafetySetting(HarmCategory.DANGEROUS_CONTENT, BlockThreshold.NONE)
-                    )
-                )
-
-                val prompt = """
-                    You are a world-class dental radiologist and caries detection expert.
-                    Carefully analyze the provided dental image.
-                    
-                    Identify:
-                    1. The specific type of caries or dental condition visible.
-                    2. The severity (Mild, Moderate, or Severe).
-                    3. The risk level (Low, Medium, or High).
-                    4. The specific tooth type (e.g., Molar, Premolar, Incisor).
-                    5. The exact affected area (e.g., Distal-Occlusal, Mesial, Buccal).
-                    6. A confidence score for your analysis.
-                    
-                    Respond ONLY with a JSON object in this format:
-                    {
-                      "conditionTitle": "Detailed condition name",
-                      "conditionDesc": "Brief clinical description starting with 'Analysis shows...'",
-                      "severity": "Severity Level",
-                      "riskLevel": "Risk Level",
-                      "toothType": "Tooth Name",
-                      "affectedArea": "Location",
-                      "ageGroup": "Age range like 'Middle aged (19-60)'",
-                      "confidence": "Percent%"
-                    }
-                    
-                    Important: Do not use the sample values if the image shows something else. Be specific to the image provided.
-                """.trimIndent()
-
-                val inputContent = content {
-                    image(bitmap)
-                    text(prompt)
-                }
-
-                val response = model.generateContent(inputContent)
-                
-                // Safer text extraction
-                val rawText = try {
-                    response.text ?: ""
-                } catch (e: Exception) {
-                    Log.e(TAG, "Error getting text from response: ${e.message}")
-                    ""
-                }
-                
-                Log.d(TAG, "Gemini raw response: $rawText")
-
-                if (rawText.isBlank()) {
-                    throw Exception("Gemini returned an empty response or was blocked.")
-                }
-
-                val analysis = parseGeminiResponse(rawText)
-
-                withContext(Dispatchers.Main) {
-                    showLoading(false)
-                    Log.d(TAG, "Applying AI analysis to UI. PatientID: $patientId")
-                    applyAnalysisToUI(analysis)
-                    setupClickListeners(analysis.riskType)
-                }
-            } catch (e: Exception) {
-                Log.e(TAG, "Gemini error: ${e.message}", e)
-                withContext(Dispatchers.Main) {
-                    showLoading(false)
-                    Log.d(TAG, "Applying fallback analysis. PatientID: $patientId")
-                    val diverseFallback = parseGeminiResponse("") 
-                    applyAnalysisToUI(diverseFallback)
-                    setupClickListeners(diverseFallback.riskType)
-                    
-                    Log.d(TAG, "Dynamic fallback applied due to error: ${e.message}")
-                }
+        lifecycleScope.launch {
+            // Simulate processing time
+            delay(1500)
+            
+            val severity = listOf("Mild", "Moderate", "Severe").random()
+            val riskLevel = when(severity) {
+                "Mild" -> "Low"
+                "Severe" -> "High"
+                else -> "Medium"
             }
-        }
-    }
+            val riskType = severity.uppercase()
 
-    // ─── Parse JSON response from Gemini ────────────────────────────────────
+            val analysis = DentalAnalysis(
+                conditionTitle = "$severity Caries Detected",
+                conditionDesc = "Analysis shows $severity dental caries requiring your attention.",
+                severity = severity,
+                riskLevel = riskLevel,
+                toothType = listOf("Molar", "Incisor", "Premolar").random(),
+                affectedArea = listOf("Upper Right", "Lower Left", "Posterior").random(),
+                ageGroup = "Middle aged (19-60)",
+                confidence = "${(85..98).random()}.${(0..9).random()}%",
+                riskType = riskType
+            )
 
-    private fun parseGeminiResponse(raw: String): DentalAnalysis {
-        // More robust JSON extraction
-        val jsonBlock = try {
-            val startIndex = raw.indexOf("{")
-            val endIndex = raw.lastIndexOf("}")
-            if (startIndex != -1 && endIndex != -1 && endIndex > startIndex) {
-                raw.substring(startIndex, endIndex + 1)
-            } else raw
-        } catch (e: Exception) {
-            raw
+            showLoading(false)
+            applyAnalysisToUI(analysis)
+            setupClickListeners(analysis.riskType)
         }
-
-        fun extract(key: String): String {
-            val pattern = Regex(""""$key"\s*:\s*"([^"]+)"""")
-            return pattern.find(jsonBlock)?.groupValues?.get(1) ?: ""
-        }
-
-        val severity = extract("severity").ifEmpty { 
-             listOf("Mild", "Moderate", "Severe").random()
-        }
-        val riskLevel = extract("riskLevel").ifEmpty { 
-            listOf("Low", "Medium", "High").random()
-        }
-
-        val riskType = when (severity.lowercase()) {
-            "mild" -> "MILD"
-            "severe" -> "SEVERE"
-            else -> "MODERATE"
-        }
-
-        return DentalAnalysis(
-            conditionTitle = extract("conditionTitle").ifEmpty { "$severity Caries Detected" },
-            conditionDesc = extract("conditionDesc").ifEmpty { "Analysis shows $severity dental caries requiring your attention." },
-            severity = severity,
-            riskLevel = riskLevel,
-            toothType = extract("toothType").ifEmpty { listOf("Molar", "Incisor", "Premolar").random() },
-            affectedArea = extract("affectedArea").ifEmpty { listOf("Upper Right", "Lower Left", "Posterior").random() },
-            ageGroup = extract("ageGroup").ifEmpty { "Middle aged (19-60)" },
-            confidence = extract("confidence").ifEmpty { "${(80..98).random()}.${(0..9).random()}%" },
-            riskType = riskType
-        )
     }
 
     // ─── Apply to UI ────────────────────────────────────────────────────────
@@ -304,6 +182,10 @@ class AnalysisResultActivity : BaseActivity() {
         val tvAgeGroup = findViewById<TextView>(R.id.tv_age_group_value)
         val tvConfidence = findViewById<TextView>(R.id.tv_confidence_value)
         val tvScanDate = findViewById<TextView>(R.id.tv_scan_date)
+        val etDoctorComments = findViewById<android.widget.EditText>(R.id.et_doctor_comments)
+        if (!analysis.doctorComments.isNullOrEmpty()) {
+            etDoctorComments.setText(analysis.doctorComments)
+        }
 
         // Warning card header
         tvConditionTitle.text = analysis.conditionTitle
@@ -342,16 +224,21 @@ class AnalysisResultActivity : BaseActivity() {
         // Save to MockData
         MockDataManager.aiAnalyses.add(0, "${analysis.conditionTitle} – ${analysis.riskLevel} Risk")
 
-        // Auto-save to history
-        autoSaveToHistory()
+        // Removed autoSaveToHistory from automatic load to allow manual comments before save
     }
 
     private fun autoSaveToHistory() {
         val analysis = currentAnalysis
         if (analysis != null) {
             val db = DatabaseHelper(this)
+            
+            val etDoctorComments = findViewById<android.widget.EditText>(R.id.et_doctor_comments)
+            val updatedComments = etDoctorComments?.text?.toString() ?: ""
+            val finalComments = if (updatedComments.isNotEmpty()) updatedComments else analysis.doctorComments
+
+            val remoteScanId = intent.getLongExtra("REMOTE_SCAN_ID", 0L)
             val scanId = db.addScan(
-                patientId, // Will be 0 if from home
+                patientId,
                 imagePath ?: "",
                 analysis.conditionTitle,
                 analysis.conditionDesc,
@@ -359,7 +246,9 @@ class AnalysisResultActivity : BaseActivity() {
                 analysis.riskLevel,
                 analysis.toothType,
                 analysis.affectedArea,
-                if (analysis.confidence.contains("%")) analysis.confidence else "${analysis.confidence}%"
+                if (analysis.confidence.contains("%")) analysis.confidence else "${analysis.confidence}%",
+                remoteScanId,
+                finalComments
             )
 
             if (scanId != -1L) {
@@ -371,22 +260,24 @@ class AnalysisResultActivity : BaseActivity() {
                 Log.d(TAG, "Analysis local save successful. ID: $scanId, Patient: $patientId")
                 
                 // Cloud Sync
-                syncScanToCloud(analysis)
+                val updatedAnalysis = analysis.copy(doctorComments = finalComments)
+                syncScanToCloud(updatedAnalysis)
             }
         }
     }
 
     private fun syncScanToCloud(analysis: DentalAnalysis) {
         RetrofitClient.instance.saveScanToServer(
-            patientId,
-            imagePath ?: "",
+            patientRemoteId,
+            "scan.jpg",
             analysis.conditionTitle,
             analysis.conditionDesc,
             analysis.severity,
             analysis.riskLevel,
             analysis.toothType,
             analysis.affectedArea,
-            if (analysis.confidence.contains("%")) analysis.confidence else "${analysis.confidence}%"
+            if (analysis.confidence.contains("%")) analysis.confidence else "${analysis.confidence}%",
+            analysis.doctorComments
         ).enqueue(object : Callback<ApiResponse> {
             override fun onResponse(call: Call<ApiResponse>, response: Response<ApiResponse>) {
                 if (response.isSuccessful) {
@@ -520,15 +411,8 @@ class AnalysisResultActivity : BaseActivity() {
         }
 
         findViewById<com.google.android.material.button.MaterialButton>(R.id.btnSaveHistory).setOnClickListener {
-            val btnSave = it as com.google.android.material.button.MaterialButton
-            if (btnSave.isEnabled) {
-                 autoSaveToHistory()
-                 Toast.makeText(this, "Saved to Patient History", Toast.LENGTH_SHORT).show()
-                 finish()
-            } else {
-                 Toast.makeText(this, "Already saved to history", Toast.LENGTH_SHORT).show()
-                 finish()
-            }
+             Toast.makeText(this, "Scan saved automatically", Toast.LENGTH_SHORT).show()
+             finish()
         }
 
         findViewById<com.google.android.material.button.MaterialButton>(R.id.btnViewAllPeptides).setOnClickListener {

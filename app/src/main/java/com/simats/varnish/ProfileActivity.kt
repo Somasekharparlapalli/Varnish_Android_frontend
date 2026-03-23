@@ -59,8 +59,8 @@ class ProfileActivity : BaseActivity() {
 
     private fun loadSessionProfile() {
         tvName.text = sessionPrefs.getString("full_name", "Doctor Name")
-        tvEmail.text = sessionPrefs.getString("email", "Email Not Available")
-        tvPhone.text = sessionPrefs.getString("doctor_phone", "Phone Not Available")
+        tvEmail.text = "Email: ${sessionPrefs.getString("email", "Email Not Available")}"
+        tvPhone.text = "Phone Number: ${sessionPrefs.getString("doctor_phone", "Phone Not Available")}"
         tvSpecialty.text = sessionPrefs.getString("specialty", "Specialty Not Available")
         tvSpecialtyInfo.text = "Specialty: ${sessionPrefs.getString("specialty", "Not Available")}"
         tvLicense.text = "License: ${sessionPrefs.getString("medical_license", "Not Available")}"
@@ -103,8 +103,8 @@ class ProfileActivity : BaseActivity() {
 
     private fun updateProfileUI(doctor: ProfileData) {
         tvName.text = doctor.fullName ?: "No Name"
-        tvEmail.text = doctor.email ?: "No Email"
-        tvPhone.text = doctor.phone ?: "No Phone"
+        tvEmail.text = "Email: ${doctor.email ?: "No Email"}"
+        tvPhone.text = "Phone Number: ${doctor.phone ?: "No Phone"}"
         tvSpecialty.text = doctor.specialty ?: "No Specialty"
         tvSpecialtyInfo.text = "Specialty: ${doctor.specialty ?: "Not Available"}"
         tvLicense.text = "License: ${doctor.licenseNumber ?: "Not Available"}"
@@ -123,6 +123,7 @@ class ProfileActivity : BaseActivity() {
 
     private fun saveProfileToSession(doctor: ProfileData) {
         val editor = sessionPrefs.edit()
+        editor.putString("doctor_id", doctor.id)
         editor.putString("full_name", doctor.fullName)
         editor.putString("email", doctor.email)
         editor.putString("doctor_phone", doctor.phone)

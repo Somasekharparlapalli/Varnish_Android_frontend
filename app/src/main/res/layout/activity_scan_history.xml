@@ -206,66 +206,6 @@
                 android:background="#EEEEEE"
                 android:layout_marginBottom="16dp"/>
 
-            <!-- AI Banner -->
-            <androidx.cardview.widget.CardView
-                android:id="@+id/cardAiBanner"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginBottom="16dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="4dp">
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_ai_banner_blue"
-                    android:orientation="horizontal"
-                    android:padding="16dp"
-                    android:gravity="center_vertical">
-                    
-                    <FrameLayout
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
-                        android:background="@drawable/bg_icon_container_glass"
-                        android:padding="10dp">
-                         <!-- Actually circle bg for icon inside banner -->
-                         <ImageView
-                             android:layout_width="32dp"
-                             android:layout_height="32dp"
-                             android:src="@drawable/ic_brain_white"
-                             android:layout_gravity="center"/>
-                    </FrameLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:layout_marginStart="16dp">
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Recent AI Analyses"
-                            android:textColor="#FFFFFF"
-                            android:textStyle="bold"
-                            android:textSize="16sp"
-                            android:fontFamily="sans-serif-medium"/>
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="View uploaded scans with AI detection"
-                            android:textColor="#E3F2FD"
-                            android:textSize="12sp"/>
-                    </LinearLayout>
-
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:src="@drawable/ic_chevron_right"
-                        app:tint="#FFFFFF"/>
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
-
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -304,81 +244,6 @@
                 android:layout_height="wrap_content"
                 android:nestedScrollingEnabled="false"
                 tools:listitem="@layout/item_scan_report_moderate"/>
-
-             <!-- Progress Overview -->
-             <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginTop="8dp"
-                android:layout_marginBottom="24dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="0dp">
-                 <LinearLayout
-                     android:layout_width="match_parent"
-                     android:layout_height="wrap_content"
-                     android:background="#F1F8F6"
-                     android:padding="16dp"
-                     android:orientation="vertical">
-                     
-                     <LinearLayout
-                         android:layout_width="match_parent"
-                         android:layout_height="wrap_content"
-                         android:gravity="center_vertical"
-                         android:layout_marginBottom="16dp">
-                         <ImageView
-                             android:layout_width="20dp"
-                             android:layout_height="20dp"
-                             android:src="@drawable/ic_chart_increase"
-                             app:tint="#2E7D32"/>
-                         <TextView
-                             android:layout_width="wrap_content"
-                             android:layout_height="wrap_content"
-                             android:text="Progress Overview"
-                             android:textColor="#424242"
-                             android:textStyle="bold"
-                             android:textSize="16sp"
-                             android:layout_marginStart="8dp"/>
-                     </LinearLayout>
-
-                     <LinearLayout
-                         android:layout_width="match_parent"
-                         android:layout_height="wrap_content"
-                         android:orientation="horizontal">
-                         <TextView
-                             android:layout_width="0dp"
-                             android:layout_weight="1"
-                             android:layout_height="wrap_content"
-                             android:text="Risk Reduction"
-                             android:textColor="#616161"
-                             android:textSize="12sp"/>
-                         <TextView
-                             android:layout_width="wrap_content"
-                             android:layout_height="wrap_content"
-                             android:text="-15%"
-                             android:textColor="#2E7D32"
-                             android:textStyle="bold"
-                             android:textSize="12sp"/>
-                     </LinearLayout>
-
-                     <ProgressBar
-                         android:id="@+id/progressBarRisk"
-                         style="?android:attr/progressBarStyleHorizontal"
-                         android:layout_width="match_parent"
-                         android:layout_height="8dp"
-                         android:progress="85"
-                         android:progressTint="#00E676"
-                         android:progressBackgroundTint="#CFD8DC"
-                         android:layout_marginVertical="8dp"/>
-
-                    <TextView
-                        android:layout_width="match_parent"
-                         android:layout_height="wrap_content"
-                         android:text="Your oral health has improved by 15% over the last 3 months"
-                         android:textColor="#616161"
-                         android:textSize="12sp"/>
-                 </LinearLayout>
-             </androidx.cardview.widget.CardView>
 
              <!-- Action Buttons -->
              <LinearLayout
@@ -455,6 +320,7 @@
     <!-- FAB -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fabChat"
+        android:visibility="gone"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_margin="24dp"

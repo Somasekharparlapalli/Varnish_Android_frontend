@@ -39,31 +39,7 @@ class GenerateReportActivity : BaseActivity() {
             onBackPressedDispatcher.onBackPressed()
         }
 
-        val btnDelete = findViewById<ImageView>(R.id.btnDelete)
-        if (scanId != -1L) {
-            btnDelete.visibility = android.view.View.VISIBLE
-        }
 
-        btnDelete.setOnClickListener {
-            if (scanId != -1L) {
-                androidx.appcompat.app.AlertDialog.Builder(this)
-                    .setTitle("Delete Report")
-                    .setMessage("Are you sure you want to delete this scan report permanently?")
-                    .setPositiveButton("Delete") { _, _ ->
-                        val db = DatabaseHelper(this)
-                        if (db.deleteScan(scanId)) {
-                            Toast.makeText(this, "Report deleted", Toast.LENGTH_SHORT).show()
-                            finish()
-                        } else {
-                            Toast.makeText(this, "Failed to delete report", Toast.LENGTH_SHORT).show()
-                        }
-                    }
-                    .setNegativeButton("Cancel", null)
-                    .show()
-            } else {
-                Toast.makeText(this, "Cannot delete unsaved report", Toast.LENGTH_SHORT).show()
-            }
-        }
 
         findViewById<android.widget.TextView>(R.id.tvCondition).text = condition
         findViewById<android.widget.TextView>(R.id.tvDescription).text = description
@@ -179,14 +155,18 @@ class GenerateReportActivity : BaseActivity() {
 
         // Load Image
         if (!imagePath.isNullOrEmpty()) {
-            try {
-                val fis = openFileInput(imagePath)
-                val bitmap = android.graphics.BitmapFactory.decodeStream(fis)
-                findViewById<ImageView>(R.id.ivReportImage).setImageBitmap(bitmap)
-                fis.close()
-            } catch (e: Exception) {
-                e.printStackTrace()
+            val localFile = java.io.File(filesDir, imagePath)
+            val imageUrl = if (localFile.exists()) {
+                localFile
+            } else {
+                com.simats.varnish.network.RetrofitClient.BASE_URL + "uploads/" + imagePath
             }
+
+            com.bumptech.glide.Glide.with(this)
+                .load(imageUrl)
+                .placeholder(R.drawable.ic_description)
+                .error(R.drawable.ic_description)
+                .into(findViewById<ImageView>(R.id.ivReportImage))
         }
 
         findViewById<com.google.android.material.button.MaterialButton>(R.id.btnDownloadPdf).setOnClickListener {

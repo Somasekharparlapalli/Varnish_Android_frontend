@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -5,9 +7,7 @@ plugins {
 
 android {
     namespace = "com.simats.varnish"
-    compileSdk {
-        version = release(36)
-    }
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.simats.varnish"
@@ -35,6 +35,7 @@ android {
     buildFeatures {
         compose = true
         viewBinding = true
+        buildConfig = true
     }
 
 }
@@ -65,16 +66,12 @@ dependencies {
     implementation("com.squareup.retrofit2:converter-gson:2.9.0")
     implementation("com.squareup.okhttp3:logging-interceptor:4.9.0")
     implementation("com.squareup.okhttp3:okhttp:4.9.0")
-    implementation("com.squareup.retrofit2:retrofit:2.9.0")
-    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+    
+    // ML Kit Image Labeling
     implementation("com.google.mlkit:image-labeling:17.0.7")
+
     // RecyclerView
     implementation("androidx.recyclerview:recyclerview:1.3.2")
 
-    // ML Kit Image Labeling
-    implementation("com.google.mlkit:image-labeling:17.0.7")
     implementation("com.github.bumptech.glide:glide:4.16.0")
-
-    // Google Generative AI (Gemini)
-    implementation("com.google.ai.client.generativeai:generativeai:0.9.0")
 }

@@ -36,9 +36,22 @@ class DoctorHomeActivity : BaseActivity() {
         loadDoctorDetails()
         setupBottomNavigation()
         setupQuickActions()
-        setupRecentCheckups()
         setupFab()
         setupNotifications()
+
+        // Handle Back press to exit the app from Home screen
+        onBackPressedDispatcher.addCallback(this, object : androidx.activity.OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                androidx.appcompat.app.AlertDialog.Builder(this@DoctorHomeActivity)
+                    .setTitle("Exit App")
+                    .setMessage("Do you want to close the application?")
+                    .setPositiveButton("Yes") { _, _ ->
+                        finishAffinity()
+                    }
+                    .setNegativeButton("No", null)
+                    .show()
+            }
+        })
     }
 
     override fun onResume() {
@@ -53,18 +66,19 @@ class DoctorHomeActivity : BaseActivity() {
     private fun loadQuickStats() {
         try {
             val dbHelper = DatabaseHelper(this)
-            val cursor = dbHelper.getAllPatients()
+            val doctorId = VarnishApplication.getDoctorId() ?: ""
+            val cursor = dbHelper.getAllPatients(doctorId)
             val totalPatients = cursor.count
             cursor.close()
 
             // Scans completed -> from DB
-            val scanCursor = dbHelper.getAllScans()
+            val scanCursor = dbHelper.getAllScans(doctorId)
             val totalScans = scanCursor.count
             scanCursor.close()
 
             // "High Risk" cases -> Count from DB
             var highRiskCount = 0
-            val allScansCursor = dbHelper.getAllScans()
+            val allScansCursor = dbHelper.getAllScans(doctorId)
             if (allScansCursor.moveToFirst()) {
                 do {
                     val sev = allScansCursor.getString(allScansCursor.getColumnIndexOrThrow("severity"))
@@ -302,100 +316,4 @@ class DoctorHomeActivity : BaseActivity() {
         )
     }
 
-    // =========================
-    // Recent Checkups
-    // =========================
-    private fun setupRecentCheckups() {
-        val recyclerView = findViewById<RecyclerView>(R.id.rvRecentCheckups)
-        recyclerView?.layoutManager = LinearLayoutManager(this)
-        recyclerView?.adapter = CheckupAdapter(getCheckupList())
-
-        findViewById<TextView>(R.id.tvViewAllCheckups)?.setOnClickListener {
-            startActivity(Intent(this, ScanHistoryActivity::class.java))
-        }
-    }
-
-    private fun getCheckupList(): List<CheckupItem> {
-        val dbHelper = DatabaseHelper(this)
-        val cursor = dbHelper.getAllScans()
-        val list = mutableListOf<CheckupItem>()
-        
-        var count = 0
-        if (cursor.moveToFirst()) {
-            do {
-                val title = cursor.getString(cursor.getColumnIndexOrThrow("condition_title"))
-                
-                // Remove placeholder/old dummy data if desired by checking title
-                if (title.contains("Comprehensive", true) || title.contains("Routine", true)) {
-                    continue
-                }
-
-                val date = cursor.getString(cursor.getColumnIndexOrThrow("scan_date"))
-                val severity = cursor.getString(cursor.getColumnIndexOrThrow("severity"))
-                
-                val iconRes = R.drawable.ic_history_white
-                val colorRes = when(severity.lowercase()) {
-                    "severe" -> R.color.red_primary
-                    "moderate" -> R.color.orange_primary
-                    else -> R.color.green_primary
-                }
-                val bgRes = when(severity.lowercase()) {
-                    "severe" -> R.color.risk_severe_bg
-                    "moderate" -> R.color.risk_moderate_bg
-                    else -> R.color.risk_mild_bg
-                }
-
-                list.add(CheckupItem(title, "$date • AI Analysis", iconRes, colorRes, bgRes))
-                count++
-            } while (cursor.moveToNext() && count < 5) // Last 5 scans
-        }
-        cursor.close()
-        return list
-    }
-
-    data class CheckupItem(
-        val title: String,
-        val subtitle: String,
-        val iconRes: Int,
-        val iconTint: Int,
-        val bgTint: Int
-    )
-
-    class CheckupAdapter(private val items: List<CheckupItem>) :
-        RecyclerView.Adapter<CheckupAdapter.ViewHolder>() {
-
-        class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-            val tvTitle: TextView = view.findViewById(R.id.tvCheckupTitle)
-            val tvSubtitle: TextView = view.findViewById(R.id.tvCheckupSubtitle)
-            val ivIcon: ImageView = view.findViewById(R.id.ivCheckupIcon)
-            val iconContainer: FrameLayout = view.findViewById(R.id.iconContainer)
-        }
-
-        override fun onCreateViewHolder(parent: android.view.ViewGroup, viewType: Int): ViewHolder {
-            val view = android.view.LayoutInflater.from(parent.context)
-                .inflate(R.layout.item_patient_checkup, parent, false)
-            return ViewHolder(view)
-        }
-
-        override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-            val item = items[position]
-
-            holder.tvTitle.text = item.title
-            holder.tvSubtitle.text = item.subtitle
-            holder.ivIcon.setImageResource(item.iconRes)
-            holder.ivIcon.setColorFilter(
-                ContextCompat.getColor(holder.itemView.context, item.iconTint)
-            )
-            holder.iconContainer.background.setTint(
-                ContextCompat.getColor(holder.itemView.context, item.bgTint)
-            )
-
-            holder.itemView.setOnClickListener {
-                val context = holder.itemView.context
-                context.startActivity(Intent(context, ScanHistoryActivity::class.java))
-            }
-        }
-
-        override fun getItemCount() = items.size
-    }
 }

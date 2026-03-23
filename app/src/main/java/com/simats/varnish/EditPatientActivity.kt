@@ -188,11 +188,19 @@ class EditPatientActivity : BaseActivity() {
                         finish()
 
                     } else {
-                        Log.e("EDIT_ERROR", response.errorBody()?.string() ?: "Unknown error")
-                        showErrorDialog(
-                            "Server Error",
-                            response.body()?.message ?: "Update failed"
+                        val errorBody = response.errorBody()?.string()
+                        val viewMap = mapOf(
+                            "full_name" to findViewById<EditText>(R.id.etName),
+                            "age" to findViewById<EditText>(R.id.etAge),
+                            "phone_number" to findViewById<EditText>(R.id.etPhone),
+                            "medical_history" to findViewById<EditText>(R.id.etMedicalHistory)
                         )
+                        val errorMessage = com.simats.varnish.utils.ErrorUtils.parseAndShowErrors(
+                            errorBody,
+                            viewMap,
+                            "Update failed"
+                        )
+                        showErrorDialog("Server Error", errorMessage)
                     }
                 }
 

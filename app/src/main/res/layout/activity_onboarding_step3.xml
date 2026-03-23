@@ -44,7 +44,7 @@
             android:layout_width="24dp"
             android:layout_height="8dp"
             android:layout_marginStart="8dp"
-            android:background="@drawable/bg_next_button_purple" />
+            android:background="@drawable/bg_next_button" />
 
         <View
             android:layout_width="8dp"
@@ -96,7 +96,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:text="Personalized Care Plans"
-        android:textColor="@color/subtitle_blue"
+        android:textColor="@android:color/black"
         android:textSize="16sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -137,7 +137,7 @@
             <ImageView
                 android:layout_width="20dp"
                 android:layout_height="20dp"
-                android:src="@drawable/ic_check_circle_purple" />
+                android:src="@drawable/ic_check_circle" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -158,7 +158,7 @@
             <ImageView
                 android:layout_width="20dp"
                 android:layout_height="20dp"
-                android:src="@drawable/ic_check_circle_purple" />
+                android:src="@drawable/ic_check_circle" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -179,7 +179,7 @@
             <ImageView
                 android:layout_width="20dp"
                 android:layout_height="20dp"
-                android:src="@drawable/ic_check_circle_purple" />
+                android:src="@drawable/ic_check_circle" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -199,7 +199,7 @@
             <ImageView
                 android:layout_width="20dp"
                 android:layout_height="20dp"
-                android:src="@drawable/ic_check_circle_purple" />
+                android:src="@drawable/ic_check_circle" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -235,7 +235,7 @@
             android:layout_width="0dp"
             android:layout_height="50dp"
             android:layout_weight="0.8"
-            android:background="@drawable/bg_next_button_purple"
+            android:background="@drawable/bg_next_button"
             android:text="Next"
             android:textAllCaps="false"
             android:textColor="@android:color/white"

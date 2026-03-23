@@ -13,7 +13,7 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
 
     companion object {
         private const val DATABASE_NAME = "VarnishApp.db"
-        private const val DATABASE_VERSION = 5 // Incremented for scans table
+        private const val DATABASE_VERSION = 8 // Incremented for doctor comments
 
         const val TABLE_PATIENTS = "patients"
         const val COL_ID = "id"
@@ -40,6 +40,10 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
         const val COL_AFFECTED_AREA = "affected_area"
         const val COL_CONFIDENCE = "confidence"
         const val COL_SCAN_DATE = "scan_date"
+        const val COL_DOCTOR_COMMENTS = "doctor_comments"
+
+        const val COL_DOCTOR_ID = "doctor_id"
+        const val COL_REMOTE_SCAN_ID = "remote_scan_id"
     }
     
     override fun onCreate(db: SQLiteDatabase) {
@@ -53,7 +57,8 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
                 + COL_MEDICAL_HISTORY + " TEXT,"
                 + COL_ORAL_HYGIENE + " TEXT,"
                 + COL_STATUS + " TEXT,"
-                + COL_DATE_ADDED + " TEXT" + ")")
+                + COL_DATE_ADDED + " TEXT,"
+                + COL_DOCTOR_ID + " TEXT" + ")")
         db.execSQL(createPatientsTable)
 
         val createScansTable = ("CREATE TABLE " + TABLE_SCANS + "("
@@ -67,7 +72,9 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
                 + COL_TOOTH_TYPE + " TEXT,"
                 + COL_AFFECTED_AREA + " TEXT,"
                 + COL_CONFIDENCE + " TEXT,"
-                + COL_SCAN_DATE + " TEXT" + ")")
+                + COL_SCAN_DATE + " TEXT,"
+                + COL_DOCTOR_COMMENTS + " TEXT,"
+                + COL_REMOTE_SCAN_ID + " INTEGER" + ")")
         db.execSQL(createScansTable)
     }
 
@@ -78,7 +85,7 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
     }
 
     fun addScan(patientId: Long, imagePath: String, title: String, desc: String, 
-                severity: String, risk: String, tooth: String, area: String, confidence: String): Long {
+                severity: String, risk: String, tooth: String, area: String, confidence: String, remoteScanId: Long, doctorComments: String? = null): Long {
         val db = this.writableDatabase
         val values = ContentValues()
         values.put(COL_SCAN_PATIENT_ID, patientId)
@@ -90,6 +97,8 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
         values.put(COL_TOOTH_TYPE, tooth)
         values.put(COL_AFFECTED_AREA, area)
         values.put(COL_CONFIDENCE, confidence)
+        values.put(COL_REMOTE_SCAN_ID, remoteScanId)
+        values.put(COL_DOCTOR_COMMENTS, doctorComments)
         
         val dateFormat = SimpleDateFormat("MMM dd, yyyy HH:mm", Locale.getDefault())
         values.put(COL_SCAN_DATE, dateFormat.format(Date()))
@@ -103,15 +112,23 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
             arrayOf(patientId.toString()))
     }
 
-    fun getAllScans(): Cursor {
+    fun getAllScans(doctorId: String): Cursor {
         val db = this.readableDatabase
-        return db.rawQuery("SELECT * FROM $TABLE_SCANS ORDER BY $COL_SCAN_ID DESC", null)
+        val query = """
+            SELECT $TABLE_SCANS.* FROM $TABLE_SCANS 
+            INNER JOIN $TABLE_PATIENTS 
+            ON $TABLE_SCANS.$COL_SCAN_PATIENT_ID = $TABLE_PATIENTS.$COL_ID 
+            WHERE $TABLE_PATIENTS.$COL_DOCTOR_ID = ?
+            ORDER BY $TABLE_SCANS.$COL_SCAN_ID DESC
+        """.trimIndent()
+        return db.rawQuery(query, arrayOf(doctorId))
     }
 
-    fun addPatient(patientId: String, name: String, age: String, gender: String, phone: String, 
+    fun addPatient(doctorId: String, patientId: String, name: String, age: String, gender: String, phone: String, 
                    medicalHistory: String, oralHygiene: String): Long {
         val db = this.writableDatabase
         val values = ContentValues()
+        values.put(COL_DOCTOR_ID, doctorId)
         values.put(COL_PATIENT_ID, patientId)
         values.put(COL_NAME, name)
         values.put(COL_AGE, age)
@@ -144,7 +161,7 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
         return db.update(TABLE_PATIENTS, values, "$COL_ID = ?", arrayOf(id.toString()))
     }
 
-    fun upsertPatientByPatientId(patientId: String, name: String, age: String, gender: String, phone: String, 
+    fun upsertPatientByPatientId(doctorId: String, patientId: String, name: String, age: String, gender: String, phone: String, 
                       medicalHistory: String, oralHygiene: String, status: String, dateAdded: String) {
         val db = this.writableDatabase
         
@@ -158,6 +175,7 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
         cursor.close()
 
         val values = ContentValues()
+        values.put(COL_DOCTOR_ID, doctorId)
         values.put(COL_PATIENT_ID, patientId)
         values.put(COL_NAME, name)
         values.put(COL_AGE, age)
@@ -197,18 +215,81 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
         }
     }
 
-    fun getAllPatients(): Cursor {
+    fun removeDeletedRemoteScans(remoteScanIds: List<Long>, doctorId: String) {
+        val db = this.writableDatabase
+        if (remoteScanIds.isEmpty()) {
+            val query = "DELETE FROM $TABLE_SCANS WHERE $COL_SCAN_PATIENT_ID IN (SELECT $COL_ID FROM $TABLE_PATIENTS WHERE $COL_DOCTOR_ID = ?)"
+            db.execSQL(query, arrayOf(doctorId))
+        } else {
+            val placeholders = remoteScanIds.joinToString(",") { "?" }
+            val query = """
+                DELETE FROM $TABLE_SCANS 
+                WHERE $COL_REMOTE_SCAN_ID NOT IN ($placeholders) 
+                AND $COL_SCAN_PATIENT_ID IN (SELECT $COL_ID FROM $TABLE_PATIENTS WHERE $COL_DOCTOR_ID = ?)
+            """.trimIndent()
+            val args = (remoteScanIds.map { it.toString() } + doctorId).toTypedArray()
+            db.execSQL(query, args)
+        }
+    }
+
+    fun getAllPatients(doctorId: String): Cursor {
         val db = this.readableDatabase
-        return db.rawQuery("SELECT * FROM $TABLE_PATIENTS ORDER BY $COL_ID DESC", null)
+        return db.rawQuery("SELECT * FROM $TABLE_PATIENTS WHERE $COL_DOCTOR_ID = ? ORDER BY $COL_ID DESC", arrayOf(doctorId))
     }
     
-    fun searchPatients(query: String): Cursor {
+    fun searchPatients(query: String, doctorId: String): Cursor {
         val db = this.readableDatabase
-        return db.rawQuery("SELECT * FROM $TABLE_PATIENTS WHERE $COL_NAME LIKE ? ORDER BY $COL_ID DESC", arrayOf("%$query%"))
+        return db.rawQuery("SELECT * FROM $TABLE_PATIENTS WHERE $COL_NAME LIKE ? AND $COL_DOCTOR_ID = ? ORDER BY $COL_ID DESC", arrayOf("%$query%", doctorId))
     }
     
     fun getPatient(id: Long): Cursor {
         val db = this.readableDatabase
         return db.rawQuery("SELECT * FROM $TABLE_PATIENTS WHERE $COL_ID = ?", arrayOf(id.toString()))
     }
+
+    fun getPatientIdByRemoteId(remoteId: String): Long {
+        val db = this.readableDatabase
+        val cursor = db.rawQuery("SELECT $COL_ID FROM $TABLE_PATIENTS WHERE $COL_PATIENT_ID = ?", arrayOf(remoteId))
+        var id = -1L
+        if (cursor.moveToFirst()) {
+            id = cursor.getLong(0)
+        }
+        cursor.close()
+        return id
+    }
+
+    fun upsertScan(remoteScanId: Long, patientId: Long, imagePath: String, title: String, desc: String, 
+                   severity: String, risk: String, tooth: String, area: String, confidence: String, date: String, doctorComments: String? = null): Long {
+        val db = this.writableDatabase
+        
+        // Check if scan exists by remoteScanId
+        val cursor = db.rawQuery("SELECT $COL_SCAN_ID FROM $TABLE_SCANS WHERE $COL_REMOTE_SCAN_ID = ?", arrayOf(remoteScanId.toString()))
+        val exists = cursor.moveToFirst()
+        var existingId = -1L
+        if (exists) existingId = cursor.getLong(0)
+        cursor.close()
+
+        val values = ContentValues().apply {
+            put(COL_SCAN_PATIENT_ID, patientId)
+            put(COL_IMAGE_PATH, imagePath)
+            put(COL_CONDITION_TITLE, title)
+            put(COL_CONDITION_DESC, desc)
+            put(COL_SEVERITY, severity)
+            put(COL_RISK_LEVEL, risk)
+            put(COL_TOOTH_TYPE, tooth)
+            put(COL_AFFECTED_AREA, area)
+            put(COL_CONFIDENCE, confidence)
+            put(COL_SCAN_DATE, date)
+            put(COL_REMOTE_SCAN_ID, remoteScanId)
+            put(COL_DOCTOR_COMMENTS, doctorComments)
+        }
+
+        if (exists) {
+            db.update(TABLE_SCANS, values, "$COL_SCAN_ID = ?", arrayOf(existingId.toString()))
+            return existingId
+        } else {
+            return db.insert(TABLE_SCANS, null, values)
+        }
+    }
+
 }

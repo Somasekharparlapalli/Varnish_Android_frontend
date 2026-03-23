@@ -3,6 +3,9 @@ package com.simats.varnish.models
 import com.google.gson.annotations.SerializedName
 
 data class ScanResponse(
+    @SerializedName("scan_id")
+    val scanId: Long? = 0,
+
     @SerializedName("Age Group")
     val ageGroup: String?,
     
@@ -39,6 +42,7 @@ data class ScanResult(
     val id: Long = 0,
     val patientId: Long = 0,
     val imagePath: String = "",
+    val remoteScanId: Long = 0,
     
     @SerializedName("condition_title")
     val conditionTitle: String = "",

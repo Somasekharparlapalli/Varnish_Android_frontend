@@ -33,6 +33,11 @@ interface ApiService {
         @Field("new_password") newPassword: String
     ): Call<GenericResponse>
 
+    @POST("change_password")
+    fun changePassword(
+        @Body request: ChangePasswordRequest
+    ): Call<GenericResponse>
+
     // ===================== PROFILE =====================
 
     @FormUrlEncoded
@@ -50,7 +55,8 @@ interface ApiService {
         @Part("phone_number") phone: RequestBody,
         @Part("specialty") specialty: RequestBody,
         @Part("clinic_name") clinicName: RequestBody,
-        @Part("bio") bio: RequestBody,
+        @Part("bio") bio: RequestBody? = null,
+        @Part("medical_license_number") license: RequestBody? = null,
         @Part profile_image: MultipartBody.Part?
     ): Call<ProfileResponse>
 
@@ -87,7 +93,8 @@ interface ApiService {
 
     @GET("search_patient")
     fun searchPatients(
-        @Query("query") query: String
+        @Query("query") query: String,
+        @Query("doctor_id") doctorId: String? = null
     ): Call<PatientListResponse>
 
     // ===================== SCAN =====================
@@ -102,7 +109,7 @@ interface ApiService {
     @FormUrlEncoded
     @POST("save_scan")
     fun saveScanToServer(
-        @Field("patient_id") patientId: Long,
+        @Field("patient_id") patientId: String,
         @Field("image_path") imagePath: String,
         @Field("condition_title") conditionTitle: String,
         @Field("condition_desc") conditionDesc: String,
@@ -110,6 +117,15 @@ interface ApiService {
         @Field("risk_level") riskLevel: String,
         @Field("tooth_type") toothType: String,
         @Field("affected_area") affectedArea: String,
-        @Field("confidence") confidence: String
+        @Field("confidence") confidence: String,
+        @Field("doctor_comments") doctorComments: String? = null
     ): Call<ApiResponse>
+    @DELETE("delete_scan/{scan_id}")
+    fun deleteScan(
+        @Path("scan_id") scanId: Long
+    ): Call<GenericResponse>
+    @GET("scans")
+    fun getScans(
+        @Query("doctor_id") doctorId: String? = null
+    ): Call<ScanListResponse>
 }

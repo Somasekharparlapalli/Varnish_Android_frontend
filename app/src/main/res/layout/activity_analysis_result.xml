@@ -599,6 +599,83 @@
 
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
+
+            <!-- Doctor's Clinical Comments Section -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/card_doctor_comments"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cardBackgroundColor="#F3E5F5"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#E0E0E0"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+                        
+                        <FrameLayout
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/bg_circle_blue_filled">
+                             <ImageView
+                                 android:layout_width="18dp"
+                                 android:layout_height="18dp"
+                                 android:layout_gravity="center"
+                                 android:src="@drawable/ic_description"
+                                 app:tint="@color/white"/>
+                        </FrameLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:text="🩺 Doctor's Clinical Comments"
+                            android:textColor="#1A237E"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/til_doctor_comments"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        app:boxBackgroundMode="outline"
+                        app:boxCornerRadiusBottomEnd="8dp"
+                        app:boxCornerRadiusBottomStart="8dp"
+                        app:boxCornerRadiusTopEnd="8dp"
+                        app:boxCornerRadiusTopStart="8dp"
+                        app:boxStrokeColor="#E0E0E0"
+                        app:boxStrokeWidth="1dp"
+                        app:hintEnabled="false">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/et_doctor_comments"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="top|start"
+                            android:hint="Enter clinical notes, observations, or warnings here..."
+                            android:inputType="textMultiLine"
+                            android:minLines="4"
+                            android:textColor="#424242"
+                            android:textSize="13sp"
+                            android:padding="12dp"
+                            android:background="@android:color/transparent"/>
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
             
             <!-- Footer Buttons -->
             <com.google.android.material.button.MaterialButton
@@ -692,7 +769,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Analyzing with Gemini AI..."
+                android:text="Analyzing with AI..."
                 android:textColor="#212121"
                 android:textSize="16sp"
                 android:textStyle="bold" />

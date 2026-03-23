@@ -51,7 +51,7 @@
             android:layout_width="24dp"
             android:layout_height="8dp"
             android:layout_marginStart="8dp"
-            android:background="@drawable/bg_ribbon_icon" />
+            android:background="@drawable/bg_next_button" />
     </LinearLayout>
 
     <View
@@ -96,7 +96,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:text="Final Year Academic Project"
-        android:textColor="@color/subtitle_blue"
+        android:textColor="@android:color/black"
         android:textSize="16sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -137,7 +137,7 @@
             <ImageView
                 android:layout_width="20dp"
                 android:layout_height="20dp"
-                android:src="@drawable/ic_check_circle_orange" />
+                android:src="@drawable/ic_check_circle" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -158,7 +158,7 @@
             <ImageView
                 android:layout_width="20dp"
                 android:layout_height="20dp"
-                android:src="@drawable/ic_check_circle_orange" />
+                android:src="@drawable/ic_check_circle" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -179,7 +179,7 @@
             <ImageView
                 android:layout_width="20dp"
                 android:layout_height="20dp"
-                android:src="@drawable/ic_check_circle_orange" />
+                android:src="@drawable/ic_check_circle" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -199,7 +199,7 @@
             <ImageView
                 android:layout_width="20dp"
                 android:layout_height="20dp"
-                android:src="@drawable/ic_check_circle_orange" />
+                android:src="@drawable/ic_check_circle" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -235,7 +235,7 @@
             android:layout_width="0dp"
             android:layout_height="50dp"
             android:layout_weight="0.8"
-            android:background="@drawable/bg_get_started_button"
+            android:background="@drawable/bg_next_button"
             android:text="Get Started"
             android:textAllCaps="false"
             android:textColor="@android:color/white"

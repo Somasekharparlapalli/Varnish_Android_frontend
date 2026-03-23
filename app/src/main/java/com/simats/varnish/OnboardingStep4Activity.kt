@@ -19,7 +19,6 @@ class OnboardingStep4Activity : BaseActivity() {
         btnGetStarted.setOnClickListener {
             // Navigate to Welcome Activity
             startActivity(Intent(this, WelcomeActivity::class.java))
-            finish()
         }
 
         btnBack.setOnClickListener {

@@ -246,6 +246,38 @@
                     android:inputType="phone"
                     android:layout_marginBottom="20dp"/>
 
+                <!-- Medical License -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="8dp">
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:src="@drawable/ic_app_info_logo"
+                        app:tint="#616161"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="Medical License Number"
+                        android:textColor="#424242"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <EditText
+                    android:id="@+id/etLicense"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:background="@drawable/bg_edit_text"
+                    android:paddingHorizontal="16dp"
+                    android:textColor="#212121"
+                    android:textSize="16sp"
+                    android:inputType="textCapCharacters"
+                    android:layout_marginBottom="20dp"/>
+
                 <!-- Specialty -->
                  <LinearLayout
                     android:layout_width="match_parent"
@@ -267,14 +299,11 @@
                         android:textSize="14sp" />
                 </LinearLayout>
                 
-                <EditText
+                <Spinner
                     android:id="@+id/etSpecialty"
                     android:layout_width="match_parent"
                     android:layout_height="50dp"
                     android:background="@drawable/bg_edit_text"
-                    android:paddingHorizontal="16dp"
-                    android:textColor="#212121"
-                    android:textSize="16sp"
                     android:layout_marginBottom="20dp"/>
 
                 <!-- Clinic Name -->
@@ -329,7 +358,7 @@
                         android:textColor="#424242"
                         android:textSize="14sp" />
                 </LinearLayout>
-                
+
                 <EditText
                     android:id="@+id/etBio"
                     android:layout_width="match_parent"
@@ -342,6 +371,8 @@
                     android:textSize="16sp"
                     android:inputType="textMultiLine"
                     android:layout_marginBottom="24dp"/>
+
+
 
             </LinearLayout>
             

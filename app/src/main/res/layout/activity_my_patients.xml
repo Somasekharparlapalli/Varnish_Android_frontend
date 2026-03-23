@@ -152,7 +152,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="0"
-                android:textColor="@color/white"
+                android:textColor="@color/number_stats_total"
                 android:textSize="24sp"
                 android:textStyle="bold" />
             
@@ -160,7 +160,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Total"
-                android:textColor="@color/text_stats_total_label"
+                android:textColor="@color/text_stats_label"
                 android:textSize="12sp"
                 android:layout_marginTop="4dp"/>
         </LinearLayout>
@@ -186,7 +186,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="0"
-                android:textColor="@color/text_stats_active"
+                android:textColor="@color/number_stats_active"
                 android:textSize="24sp"
                 android:textStyle="bold" />
             
@@ -194,7 +194,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Active"
-                android:textColor="#616161"
+                android:textColor="@color/text_stats_label"
                 android:textSize="12sp"
                 android:layout_marginTop="4dp"/>
         </LinearLayout>
@@ -220,7 +220,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="0"
-                android:textColor="@color/text_stats_scheduled"
+                android:textColor="@color/number_stats_scheduled"
                 android:textSize="24sp"
                 android:textStyle="bold" />
             
@@ -228,7 +228,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Non Active"
-                android:textColor="#616161"
+                android:textColor="@color/text_stats_label"
                 android:textSize="12sp"
                 android:layout_marginTop="4dp"/>
         </LinearLayout>

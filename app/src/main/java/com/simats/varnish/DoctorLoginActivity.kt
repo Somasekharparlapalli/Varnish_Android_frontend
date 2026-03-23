@@ -128,20 +128,35 @@ class DoctorLoginActivity : BaseActivity() {
         val email = etEmail.text.toString().trim()
         val password = etPassword.text.toString().trim()
 
-        if (email.isEmpty() || password.isEmpty()) {
-            Toast.makeText(this, "Please enter email and password", Toast.LENGTH_SHORT).show()
+        val emailRegex = Regex("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\$")
+        if (!email.matches(emailRegex)) {
+            Toast.makeText(this, "Please enter a valid email", Toast.LENGTH_SHORT).show()
             return
         }
 
-        if (password.length > 72) {
-            Toast.makeText(this, "Password cannot be longer than 72 characters", Toast.LENGTH_SHORT).show()
+        if (password.length < 8) {
+            Toast.makeText(this, "Password must be at least 8 characters", Toast.LENGTH_SHORT).show()
             return
         }
 
-        // Basic Email Validation
-        if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-             Toast.makeText(this, "Invalid Email Format", Toast.LENGTH_SHORT).show()
-             return
+        if (!password.contains(Regex("[A-Z]"))) {
+            Toast.makeText(this, "Password must contain uppercase letter", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        if (!password.contains(Regex("[a-z]"))) {
+            Toast.makeText(this, "Password must contain lowercase letter", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        if (!password.contains(Regex("[0-9]"))) {
+            Toast.makeText(this, "Password must contain number", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        if (!password.contains(Regex("[!@#\$%^&*]"))) {
+            Toast.makeText(this, "Password must contain special character", Toast.LENGTH_SHORT).show()
+            return
         }
 
         showLoading(true)
@@ -169,6 +184,7 @@ class DoctorLoginActivity : BaseActivity() {
                         editor.putString("email", loginResponse.data?.email)
                         editor.putString("specialty", loginResponse.data?.specialty)
                         editor.putString("clinic_name", loginResponse.data?.clinicName)
+                        editor.putString("profile_image", loginResponse.data?.profileImage)
 
                         editor.apply()
 
@@ -184,29 +200,18 @@ class DoctorLoginActivity : BaseActivity() {
                     }
                 } else {
                     val errorBody = response.errorBody()?.string()
-                    var errorMessage = "An unknown error occurred."
+                    val viewMap = mapOf(
+                        "email" to etEmail,
+                        "password" to etPassword
+                    )
+                    var errorMessage = com.simats.varnish.utils.ErrorUtils.parseAndShowErrors(
+                        errorBody,
+                        viewMap,
+                        "Login failed. Please check your details and try again."
+                    )
 
-                    if (errorBody != null) {
-                        try {
-                            val errorJson = JSONObject(errorBody)
-                            if (errorJson.has("detail")) {
-                                errorMessage = errorJson.getString("detail")
-                            } else if (errorJson.has("message")) {
-                                errorMessage = errorJson.getString("message")
-                            }
-                        } catch (e: Exception) {
-                            if (response.code() >= 500) {
-                                errorMessage = "Server error. Please try again later."
-                            } else {
-                                errorMessage = "Login failed. Please check your details and try again."
-                            }
-                        }
-                    } else {
-                        if (response.code() >= 500) {
-                            errorMessage = "Server error. Please try again later."
-                        } else {
-                            errorMessage = "Login failed. Please check your details and try again."
-                        }
+                    if (response.code() >= 500) {
+                        errorMessage = "Server error. Please try again later."
                     }
 
                     Toast.makeText(this@DoctorLoginActivity, errorMessage, Toast.LENGTH_LONG).show()
@@ -223,6 +228,6 @@ class DoctorLoginActivity : BaseActivity() {
     private fun navigateToHome() {
         val intent = Intent(this@DoctorLoginActivity, DoctorHomeActivity::class.java)
         startActivity(intent)
-        finishAffinity()
+        finish()
     }
 }

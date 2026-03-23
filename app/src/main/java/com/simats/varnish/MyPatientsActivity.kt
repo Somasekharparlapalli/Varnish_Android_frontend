@@ -166,7 +166,7 @@ class MyPatientsActivity : BaseActivity() {
                 view.alpha = 1.0f
                 view.elevation = dpToPx(8)
             } else {
-                view.alpha = 0.6f
+                view.alpha = 0.85f
                 view.elevation = dpToPx(2)
             }
         }
@@ -210,9 +210,11 @@ class MyPatientsActivity : BaseActivity() {
             if (patientResponse.status) {
                 val remotePatients = patientResponse.data
                 val remoteIds = remotePatients.map { it.id }
+                val doctorId = VarnishApplication.getDoctorId() ?: ""
                 
                 for (p in remotePatients) {
                     dbHelper.upsertPatientByPatientId(
+                        doctorId = doctorId,
                         patientId = p.id,
                         name = p.full_name ?: "Unknown",
                         age = "${p.age ?: 0}", 
@@ -241,7 +243,8 @@ class MyPatientsActivity : BaseActivity() {
 
     private fun loadLocalPatients() {
         uiPatientList.clear()
-        val cursor = dbHelper.getAllPatients()
+        val doctorId = VarnishApplication.getDoctorId() ?: ""
+        val cursor = dbHelper.getAllPatients(doctorId)
 
         if (cursor.moveToFirst()) {
             do {
@@ -283,7 +286,8 @@ class MyPatientsActivity : BaseActivity() {
             return
         }
 
-        RetrofitClient.instance.searchPatients(query)
+        val doctorId = VarnishApplication.getDoctorId()
+        RetrofitClient.instance.searchPatients(query, doctorId)
             .enqueue(object : Callback<PatientListResponse> {
                 override fun onResponse(call: Call<PatientListResponse>, response: Response<PatientListResponse>) {
                     if (response.isSuccessful && response.body()?.status == true) {

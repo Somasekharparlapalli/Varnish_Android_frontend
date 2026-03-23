@@ -83,4 +83,10 @@
     <color name="text_stats_scheduled">#FFA500</color>
     <color name="text_secondary">#888888</color>
 
+    <!-- Patient Stats Number Colors -->
+    <color name="number_stats_total">#0D47A1</color>
+    <color name="number_stats_active">#1B5E20</color>
+    <color name="number_stats_scheduled">#E65100</color>
+    <color name="text_stats_label">#333333</color>
+
 </resources>

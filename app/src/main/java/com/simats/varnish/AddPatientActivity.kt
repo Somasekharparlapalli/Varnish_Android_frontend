@@ -72,8 +72,10 @@ class AddPatientActivity : BaseActivity() {
                 val oralHygiene =
                     findViewById<Spinner>(R.id.spOralHygiene).selectedItem.toString()
 
+                val doctorId = VarnishApplication.getDoctorId() ?: ""
                 val databaseHelper = DatabaseHelper(this)
                 val result = databaseHelper.addPatient(
+                    doctorId,
                     patientId,
                     name,
                     age,
@@ -113,8 +115,10 @@ class AddPatientActivity : BaseActivity() {
         medicalHistory: String,
         oralHygiene: String
     ) {
+        val doctorId = VarnishApplication.getDoctorId() ?: ""
         val databaseHelper = DatabaseHelper(this)
         val result = databaseHelper.addPatient(
+            doctorId,
             patientId,
             name,
             age,
@@ -214,12 +218,20 @@ class AddPatientActivity : BaseActivity() {
                         }
 
                     } else {
-                        val errorBody =
-                            response.errorBody()?.string() ?: "No error details"
-                        showErrorDialog(
-                            "Server Error ${response.code()}",
-                            errorBody
+                        val errorBody = response.errorBody()?.string()
+                        val viewMap = mapOf(
+                            "patientId" to findViewById<EditText>(R.id.etPatientId),
+                            "fullName" to findViewById<EditText>(R.id.etName),
+                            "age" to findViewById<EditText>(R.id.etAge),
+                            "phone_number" to findViewById<EditText>(R.id.etPhone),
+                            "medicalHistory" to findViewById<EditText>(R.id.etMedicalHistory)
                         )
+                        val errorMessage = com.simats.varnish.utils.ErrorUtils.parseAndShowErrors(
+                            errorBody,
+                            viewMap,
+                            "Failed to save patient. Please check details."
+                        )
+                        showErrorDialog("Server Error", errorMessage)
                     }
                 }
 
@@ -246,14 +258,17 @@ class AddPatientActivity : BaseActivity() {
 
     private fun validateInputs(): Boolean {
 
-        val patientId = findViewById<EditText>(R.id.etPatientId).text.toString()
-        val name = findViewById<EditText>(R.id.etName).text.toString()
-        val age = findViewById<EditText>(R.id.etAge).text.toString()
-        val phone = findViewById<EditText>(R.id.etPhone).text.toString()
+        val patientId = findViewById<EditText>(R.id.etPatientId).text.toString().trim()
+        val name = findViewById<EditText>(R.id.etName).text.toString().trim()
+        val ageStr = findViewById<EditText>(R.id.etAge).text.toString().trim()
+        val phone = findViewById<EditText>(R.id.etPhone).text.toString().trim()
         val genderItem =
             findViewById<Spinner>(R.id.spGender).selectedItem as String
         val hygieneItem =
             findViewById<Spinner>(R.id.spOralHygiene).selectedItem as String
+
+        val nameRegex = Regex("^[A-Za-z\\s]+\$")
+        val phoneRegex = Regex("^[0-9]{10}\$")
 
         if (patientId.isEmpty()) {
             Toast.makeText(this, "Please enter patient ID", Toast.LENGTH_SHORT).show()
@@ -263,11 +278,23 @@ class AddPatientActivity : BaseActivity() {
         if (name.isEmpty()) {
             Toast.makeText(this, "Please enter full name", Toast.LENGTH_SHORT).show()
             return false
+        } else if (name.length < 3) {
+            Toast.makeText(this, "Full name must be at least 3 characters", Toast.LENGTH_SHORT).show()
+            return false
+        } else if (!name.matches(nameRegex)) {
+            Toast.makeText(this, "Full name must contain only alphabets", Toast.LENGTH_SHORT).show()
+            return false
         }
 
-        if (age.isEmpty()) {
+        if (ageStr.isEmpty()) {
             Toast.makeText(this, "Please enter age", Toast.LENGTH_SHORT).show()
             return false
+        } else {
+            val age = ageStr.toIntOrNull()
+            if (age == null || age !in 1..120) {
+                Toast.makeText(this, "Please enter a valid age (1-120)", Toast.LENGTH_SHORT).show()
+                return false
+            }
         }
 
         if (genderItem == "Select Gender") {
@@ -277,6 +304,9 @@ class AddPatientActivity : BaseActivity() {
 
         if (phone.isEmpty()) {
             Toast.makeText(this, "Please enter phone number", Toast.LENGTH_SHORT).show()
+            return false
+        } else if (!phone.matches(phoneRegex)) {
+            Toast.makeText(this, "Phone must be exactly 10 digits", Toast.LENGTH_SHORT).show()
             return false
         }
 

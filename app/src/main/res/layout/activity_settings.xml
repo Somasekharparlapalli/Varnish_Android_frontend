@@ -82,11 +82,9 @@
                 <include layout="@layout/item_settings_row_switch"
                     android:id="@+id/rowNotifications"/>
 
-                <include layout="@layout/item_settings_row_chevron"
-                    android:id="@+id/rowLanguage"/>
 
-                <include layout="@layout/item_settings_row_switch"
-                    android:id="@+id/rowDarkMode"/>
+
+
 
                 <!-- Privacy & Security -->
                 <TextView
@@ -100,8 +98,9 @@
                     android:layout_marginBottom="12dp"
                     android:letterSpacing="0.02"/>
 
-                <include layout="@layout/item_settings_row_chevron"
-                    android:id="@+id/rowChangePassword"/>
+
+
+
 
                 <include layout="@layout/item_settings_row_chevron"
                     android:id="@+id/rowPrivacySettings"/>

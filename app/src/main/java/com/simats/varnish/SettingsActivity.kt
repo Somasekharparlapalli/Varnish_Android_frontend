@@ -20,32 +20,12 @@ class SettingsActivity : BaseActivity() {
         setupBottomNavigation(R.id.nav_settings)
 
         val prefs = getSharedPreferences("varnish_prefs", MODE_PRIVATE)
-        val isDarkMode = prefs.getBoolean("dark_mode", false)
 
         // General Section
         setupRowSwitch(R.id.rowNotifications, getString(R.string.notifications), getString(R.string.enabled), R.drawable.ic_notifications, R.color.blue_primary, R.color.card_bg_blue, true)
-        
-        val currentLang = com.simats.varnish.utils.LocaleHelper.getLanguage(this)
-        val langName = if (currentLang == "te") "Telugu" else if (currentLang == "hi") "Hindi" else "English"
-        setupRowChevron(R.id.rowLanguage, getString(R.string.language), langName, R.drawable.ic_language, R.color.green_primary, R.color.card_bg_green) {
-             startActivity(Intent(this, LanguageSelectionActivity::class.java))
-        }
-
-        setupRowSwitch(R.id.rowDarkMode, getString(R.string.dark_mode), if (isDarkMode) getString(R.string.enabled) else getString(R.string.disabled), R.drawable.ic_dark_mode, R.color.purple_primary, R.color.card_bg_purple, isDarkMode) { checked ->
-             // Persist & Apply
-             prefs.edit().putBoolean("dark_mode", checked).apply()
-             if (checked) {
-                 androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES)
-             } else {
-                 androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO)
-             }
-             recreate()
-        }
 
         // Privacy & Security Section
-        setupRowChevron(R.id.rowChangePassword, getString(R.string.change_password), getString(R.string.update_password), R.drawable.ic_lock, R.color.orange_primary, R.color.card_bg_orange) {
-            startActivity(Intent(this, ChangePasswordActivity::class.java))
-        }
+
         setupRowChevron(R.id.rowPrivacySettings, getString(R.string.privacy_settings), getString(R.string.manage_privacy), R.drawable.ic_shield, R.color.red_primary, R.color.card_bg_pink) {
             startActivity(Intent(this, PrivacySettingsActivity::class.java))
         }

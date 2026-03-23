@@ -27,6 +27,8 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.FileOutputStream
@@ -36,6 +38,7 @@ class ScanTeethActivity : BaseActivity() {
     private lateinit var binding: ActivityScanTeethBinding
     private var capturedBitmap: Bitmap? = null
     private var patientId: Long = 0
+    private var patientRemoteId: String = ""
 
     // 📷 CAMERA
     private val cameraLauncher =
@@ -84,6 +87,7 @@ class ScanTeethActivity : BaseActivity() {
         setupBottomNavigation(-1)
 
         patientId = intent.getLongExtra("PATIENT_ID", 0)
+        setupPatientSpinner()
 
         // 📷 Capture
         binding.btnCapture.setOnClickListener {
@@ -97,6 +101,10 @@ class ScanTeethActivity : BaseActivity() {
 
         // 🤖 Analyze
         binding.btnAnalyze.setOnClickListener {
+            if (patientId == 0L) {
+                Toast.makeText(this, "Please select a patient to continue.", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
 
             if (capturedBitmap == null) {
                 Toast.makeText(this, "Capture or upload image first", Toast.LENGTH_SHORT).show()
@@ -136,13 +144,8 @@ class ScanTeethActivity : BaseActivity() {
 
                 for (label in labels) {
 
-                    if (
-                        label.text.equals("Tooth", true) ||
-                        label.text.equals("Smile", true) ||
-                        label.text.equals("Mouth", true)
-                    ) {
-
-                        if (label.confidence > 0.5) {
+                    if (label.text.equals("Tooth", true)) {
+                        if (label.confidence > 0.65) {
                             detected = true
                             break
                         }
@@ -201,7 +204,7 @@ class ScanTeethActivity : BaseActivity() {
                 )
 
             val patientIdBody = 
-                patientId.toString().toRequestBody("text/plain".toMediaTypeOrNull())
+                patientRemoteId.toRequestBody("text/plain".toMediaTypeOrNull())
 
             val call = RetrofitClient.instance.uploadScan(body, patientIdBody)
 
@@ -233,6 +236,8 @@ class ScanTeethActivity : BaseActivity() {
                         // Pass the local image path
                         intent.putExtra("IMAGE_PATH", fileName)
                         intent.putExtra("PATIENT_ID", patientId)
+                        intent.putExtra("PATIENT_REMOTE_ID", patientRemoteId)
+                        intent.putExtra("REMOTE_SCAN_ID", result?.scanId ?: 0L)
                         
                         // Pass specific AI results
                         Log.d("ScanTeethActivity", "Passing scan results to intent: ${scanData?.toothType}")
@@ -261,13 +266,24 @@ class ScanTeethActivity : BaseActivity() {
 
                     } else {
                         binding.tvAnalyzeText.text = "Run AI Analysis"
-                        val error =
-                            response.errorBody()?.string() ?: "Unknown error"
+                        val errorBody = response.errorBody()?.string()
+                        var errorMessage = "Unknown error"
+                        
+                        try {
+                            val errorJson = org.json.JSONObject(errorBody)
+                            if (errorJson.has("detail")) {
+                                errorMessage = errorJson.getString("detail")
+                            } else {
+                                errorMessage = errorBody ?: "Unknown error"
+                            }
+                        } catch (e: Exception) {
+                            errorMessage = errorBody ?: "Unknown error"
+                        }
 
                         Toast.makeText(
                             this@ScanTeethActivity,
-                            "Server error: $error",
-                            Toast.LENGTH_SHORT
+                            errorMessage,
+                            Toast.LENGTH_LONG
                         ).show()
                     }
                 }
@@ -292,6 +308,59 @@ class ScanTeethActivity : BaseActivity() {
                 "Upload failed: ${e.message}",
                 Toast.LENGTH_LONG
             ).show()
+        }
+    }
+
+    private fun setupPatientSpinner() {
+        val db = DatabaseHelper(this)
+        val doctorId = VarnishApplication.getDoctorId() ?: ""
+        val cursor = db.getAllPatients(doctorId)
+        val patients = ArrayList<String>()
+        val idMap = HashMap<Int, Long>()
+        val remoteIdMap = HashMap<Int, String>()
+        
+        patients.add("— Select Patient —")
+        idMap[0] = 0L
+        remoteIdMap[0] = "0"
+        
+        var selectedPosition = 0
+        var index = 1
+        
+        if (cursor.moveToFirst()) {
+            do {
+                val dbId = cursor.getLong(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_ID))
+                val remoteId = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_PATIENT_ID))
+                val name = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_NAME))
+                
+                patients.add(name)
+                idMap[index] = dbId
+                remoteIdMap[index] = remoteId
+                
+                if (patientId != 0L && dbId == patientId) {
+                    selectedPosition = index
+                    patientRemoteId = remoteId
+                }
+                index++
+            } while (cursor.moveToNext())
+        }
+        cursor.close()
+
+        val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, patients)
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        binding.spinnerPatient.adapter = adapter
+        
+        if (selectedPosition > 0) {
+            binding.spinnerPatient.setSelection(selectedPosition)
+            binding.layoutWarning.visibility = android.view.View.GONE
+        }
+
+        binding.spinnerPatient.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>?, view: android.view.View?, position: Int, id: Long) {
+                patientId = idMap[position] ?: 0L
+                patientRemoteId = remoteIdMap[position] ?: "0"
+                binding.layoutWarning.visibility = if (patientId == 0L) android.view.View.VISIBLE else android.view.View.GONE
+            }
+            override fun onNothingSelected(parent: AdapterView<*>?) {}
         }
     }
 }

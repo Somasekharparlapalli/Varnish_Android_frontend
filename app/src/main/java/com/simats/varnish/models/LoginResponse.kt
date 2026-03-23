@@ -13,5 +13,6 @@ data class DoctorData(
     @SerializedName("full_name") val fullName: String,
     val email: String,
     val specialty: String,
-    @SerializedName("clinic_name") val clinicName: String?
+    @SerializedName("clinic_name") val clinicName: String?,
+    @SerializedName("profile_image") val profileImage: String?
 )

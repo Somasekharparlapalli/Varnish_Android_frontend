@@ -247,17 +247,12 @@
             android:layout_marginTop="8dp"
             app:layout_constraintTop_toBottomOf="@id/tvSpecialtyLabel">
 
-            <EditText
+            <Spinner
                 android:id="@+id/etSpecialty"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@null"
-                android:hint=""
-                android:inputType="text"
-                android:layout_marginStart="4dp"
-                android:textSize="16sp"
-                android:textColor="#212121"
-                android:textColorHint="#9E9E9E" />
+                android:layout_marginStart="4dp" />
         </LinearLayout>
 
         <!-- Clinic Name -->

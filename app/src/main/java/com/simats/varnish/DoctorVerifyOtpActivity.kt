@@ -60,7 +60,17 @@ class DoctorVerifyOtpActivity : BaseActivity() {
                                 finish()
                             }
                         } else {
-                            Toast.makeText(this@DoctorVerifyOtpActivity, "API Error: ${response.code()}", Toast.LENGTH_LONG).show()
+                            val errorBody = response.errorBody()?.string()
+                            val viewMap = mapOf(
+                                "otp" to etOtp,
+                                "new_password" to etNewPassword
+                            )
+                            val errorMessage = com.simats.varnish.utils.ErrorUtils.parseAndShowErrors(
+                                errorBody,
+                                viewMap,
+                                "Verification failed"
+                            )
+                            Toast.makeText(this@DoctorVerifyOtpActivity, errorMessage, Toast.LENGTH_LONG).show()
                         }
                     }
 

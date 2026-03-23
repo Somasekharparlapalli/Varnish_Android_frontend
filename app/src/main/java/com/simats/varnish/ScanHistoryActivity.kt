@@ -18,6 +18,7 @@ class ScanHistoryActivity : BaseActivity() {
     private lateinit var dbHelper: DatabaseHelper
     private lateinit var scanAdapter: ScanHistoryAdapter
     private lateinit var btnDelete: ImageView
+    private var showAllScans = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -50,10 +51,7 @@ class ScanHistoryActivity : BaseActivity() {
     }
 
     private fun setupClickListeners() {
-        // AI Banner / Recent AI Analyses
-        findViewById<android.view.View>(R.id.cardAiBanner)?.setOnClickListener {
-            filterList(allScans)
-        }
+
 
         // Stats Cards
         findViewById<android.view.View>(R.id.cardTotal).setOnClickListener { 
@@ -65,7 +63,8 @@ class ScanHistoryActivity : BaseActivity() {
 
         // View All Scans Button
         findViewById<android.view.View>(R.id.tvViewAllScans).setOnClickListener { 
-            loadScanHistory()
+            showAllScans = true
+            loadLocalScans()
         }
 
         findViewById<android.view.View>(R.id.btnDownloadReports).setOnClickListener {
@@ -82,43 +81,88 @@ class ScanHistoryActivity : BaseActivity() {
     }
 
     private fun loadScanHistory() {
-
         val db = DatabaseHelper(this)
+        val doctorId = VarnishApplication.getDoctorId() ?: ""
+
+        if (patientId != 0L) {
+            // Loading for specific patient - can load local directly
+            loadLocalScans()
+            return
+        }
+
+        com.simats.varnish.network.RetrofitClient.instance.getScans(doctorId).enqueue(object : retrofit2.Callback<com.simats.varnish.models.ScanListResponse> {
+            override fun onResponse(call: retrofit2.Call<com.simats.varnish.models.ScanListResponse>, response: retrofit2.Response<com.simats.varnish.models.ScanListResponse>) {
+                if (response.isSuccessful && response.body() != null) {
+                    val scansResponse = response.body()!!
+                    if (scansResponse.status) {
+                        for (s in scansResponse.data) {
+                            val localPatientId = db.getPatientIdByRemoteId(s.patientId)
+                            if (localPatientId != -1L) {
+                                db.upsertScan(
+                                    remoteScanId = s.id,
+                                    patientId = localPatientId,
+                                    imagePath = s.imagePath,
+                                    title = s.conditionType,
+                                    desc = s.recommendation, // desc or rec
+                                    severity = s.severity,
+                                    risk = s.risk,
+                                    tooth = s.toothType,
+                                    area = s.affectedArea,
+                                    confidence = s.confidence,
+                                    date = s.scanDate
+                                )
+                            }
+                        }
+                        // Cleanup local scans deleted on backend
+                        val remoteIds = scansResponse.data.map { it.id }
+                        db.removeDeletedRemoteScans(remoteIds, doctorId)
+                    }
+                }
+                loadLocalScans()
+            }
+
+            override fun onFailure(call: retrofit2.Call<com.simats.varnish.models.ScanListResponse>, t: Throwable) {
+                loadLocalScans()
+            }
+        })
+    }
+
+    private fun loadLocalScans() {
+        val db = DatabaseHelper(this)
+        val doctorId = VarnishApplication.getDoctorId() ?: ""
 
         val cursor = if (patientId != 0L) {
             db.getScansForPatient(patientId)
         } else {
-            db.getAllScans()
+            db.getAllScans(doctorId)
         }
 
         val scans = mutableListOf<ScanResult>()
 
         if (cursor.moveToFirst()) {
             do {
-
                 scans.add(
                     ScanResult(
-                        cursor.getLong(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_SCAN_ID)),
-                        cursor.getLong(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_SCAN_PATIENT_ID)),
-                        cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_IMAGE_PATH)),
-                        cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_CONDITION_TITLE)),
-                        cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_CONDITION_DESC)),
-                        cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_SEVERITY)),
-                        cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_RISK_LEVEL)),
-                        cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_TOOTH_TYPE)),
-                        cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_AFFECTED_AREA)),
-                        cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_CONFIDENCE)).replace("%", "").toDoubleOrNull() ?: 0.0,
-                        cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_SCAN_DATE))
+                        id = cursor.getLong(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_SCAN_ID)),
+                        patientId = cursor.getLong(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_SCAN_PATIENT_ID)),
+                        imagePath = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_IMAGE_PATH)),
+                        remoteScanId = cursor.getLong(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_REMOTE_SCAN_ID)),
+                        conditionTitle = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_CONDITION_TITLE)),
+                        conditionDesc = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_CONDITION_DESC)),
+                        severity = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_SEVERITY)),
+                        riskLevel = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_RISK_LEVEL)),
+                        toothType = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_TOOTH_TYPE)),
+                        affectedArea = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_AFFECTED_AREA)),
+                        confidence = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_CONFIDENCE)).replace("%", "").toDoubleOrNull() ?: 0.0,
+                        scanDate = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_SCAN_DATE))
                     )
                 )
-
             } while (cursor.moveToNext())
         }
 
         cursor.close()
 
         allScans = scans
-
         updateStats()
 
         val autoFilter = intent.getStringExtra("FILTER_SEVERITY")
@@ -126,7 +170,8 @@ class ScanHistoryActivity : BaseActivity() {
             val filtered = scans.filter { it.severity.lowercase() == autoFilter.lowercase() }
             setupRecyclerView(filtered)
         } else {
-            setupRecyclerView(allScans)
+            val displayScans = if (showAllScans) scans else scans.take(5)
+            setupRecyclerView(displayScans)
         }
     }
 
@@ -212,9 +257,30 @@ class ScanHistoryActivity : BaseActivity() {
         var deletedCount = 0
 
         selectedIds.forEach { id ->
+            val scan = allScans.find { it.id == id }
+            val remoteId = scan?.remoteScanId ?: 0L
 
             if (db.deleteScan(id)) {
                 deletedCount++
+                
+                // Also delete local image file to free space
+                if (scan != null && scan.imagePath.isNotEmpty()) {
+                    val localFile = java.io.File(filesDir, scan.imagePath)
+                    if (localFile.exists()) {
+                        localFile.delete()
+                    }
+                }
+
+                if (remoteId != 0L) {
+                    com.simats.varnish.network.RetrofitClient.instance.deleteScan(remoteId).enqueue(object : retrofit2.Callback<com.simats.varnish.models.GenericResponse> {
+                        override fun onResponse(call: retrofit2.Call<com.simats.varnish.models.GenericResponse>, response: retrofit2.Response<com.simats.varnish.models.GenericResponse>) {
+                            if (response.isSuccessful) android.util.Log.d("DeleteScan", "Deleted scan $remoteId from server")
+                        }
+                        override fun onFailure(call: retrofit2.Call<com.simats.varnish.models.GenericResponse>, t: Throwable) {
+                            android.util.Log.e("DeleteScan", "Failed to delete scan $remoteId on server: ${t.message}")
+                        }
+                    })
+                }
             }
         }
 
@@ -224,7 +290,7 @@ class ScanHistoryActivity : BaseActivity() {
 
             exitSelection()
 
-            loadScanHistory()
+            loadLocalScans()
 
         } else {
 

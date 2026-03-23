@@ -17,9 +17,9 @@ open class BaseActivity : AppCompatActivity() {
 
     override fun onPostCreate(savedInstanceState: Bundle?) {
         super.onPostCreate(savedInstanceState)
-        if (this !is ChatBotActivity) {
+        /*if (this !is ChatBotActivity) {
             setupFloatingChatButton()
-        }
+        }*/
     }
 
     private fun setupFloatingChatButton() {
@@ -83,13 +83,26 @@ open class BaseActivity : AppCompatActivity() {
             }
 
             intent?.let {
-                // Clear the activity stack when switching main tabs for consistency
-                it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                // Use REORDER_TO_FRONT instead of CLEAR_TOP to preserve backstack history 
+                it.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
                 startActivity(it)
                 overridePendingTransition(0, 0)
                 true
             } ?: false
         }
+
+        // Handle Back press for non-home bottom navigation items to return to Home
+        if (currentId != R.id.nav_home && currentId != -1) {
+            onBackPressedDispatcher.addCallback(this, object : androidx.activity.OnBackPressedCallback(true) {
+                override fun handleOnBackPressed() {
+                    val intent = Intent(this@BaseActivity, DoctorHomeActivity::class.java)
+                    intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
+                    startActivity(intent)
+                    finish()
+                }
+            })
+        }
+
         if (currentId != -1) {
             bottomNav.selectedItemId = currentId
         } else {

@@ -14,13 +14,9 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import com.google.ai.client.generativeai.GenerativeModel
-import com.google.ai.client.generativeai.type.BlockThreshold
-import com.google.ai.client.generativeai.type.HarmCategory
-import com.google.ai.client.generativeai.type.RequestOptions
-import com.google.ai.client.generativeai.type.SafetySetting
 import java.util.UUID
 
 class ChatBotActivity : BaseActivity() {
@@ -80,45 +76,20 @@ class ChatBotActivity : BaseActivity() {
         chatAdapter.notifyItemInserted(messages.size - 1)
         rvChatMessages.smoothScrollToPosition(messages.size - 1)
 
-        // Call Gemini AI
-        getAiResponse(text, typingId)
+        // Get Local response (Gemini removed)
+        processMessageLocally(text, typingId)
     }
 
-    private fun getAiResponse(userMessage: String, typingId: String) {
-        val generativeModel = GenerativeModel(
-            modelName = "gemini-1.5-flash",
-            apiKey = "AIzaSyB2YMjk7J7y2vLpCpUlo3MXlEDPLtyXsig",
-            safetySettings = listOf(
-                SafetySetting(HarmCategory.HARASSMENT, BlockThreshold.NONE),
-                SafetySetting(HarmCategory.HATE_SPEECH, BlockThreshold.NONE),
-                SafetySetting(HarmCategory.SEXUALLY_EXPLICIT, BlockThreshold.NONE),
-                SafetySetting(HarmCategory.DANGEROUS_CONTENT, BlockThreshold.NONE)
-            )
-        )
+    private fun processMessageLocally(userMessage: String, typingId: String) {
+        lifecycleScope.launch {
+            // Simulate AI thinking time
+            delay(1000)
+            
+            val responseText = getLocalFallback(userMessage)
 
-        lifecycleScope.launch(Dispatchers.IO) {
-            try {
-                val systemPrompt = """
-                    You are "Varnish AI", a highly intelligent and versatile assistant. 
-                    Answer all user questions correctly, whether they are about the Varnish app, dentistry, science, history, or any other topic.
-                    User: $userMessage
-                """.trimIndent()
-
-                val response = generativeModel.generateContent(systemPrompt)
-                val responseText = response.text?.trim() ?: getLocalFallback(userMessage)
-
-                withContext(Dispatchers.Main) {
-                    removeTypingIndicator(typingId)
-                    addBotMessage(responseText)
-                }
-            } catch (e: Exception) {
-                // Log for developers, but never show "network error" to users
-                android.util.Log.e("ChatBotActivity", "AI Interaction: ${e.message}")
-                val silentAnswer = getLocalFallback(userMessage)
-                withContext(Dispatchers.Main) {
-                    removeTypingIndicator(typingId)
-                    addBotMessage(silentAnswer)
-                }
+            withContext(Dispatchers.Main) {
+                removeTypingIndicator(typingId)
+                addBotMessage(responseText)
             }
         }
     }

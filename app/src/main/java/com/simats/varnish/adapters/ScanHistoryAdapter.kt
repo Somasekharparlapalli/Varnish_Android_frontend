@@ -60,14 +60,23 @@ class ScanHistoryAdapter(
         holder.tvConfidence.setTextColor(Color.parseColor(color))
 
         if (scan.imagePath.isNotEmpty()) {
-            try {
-                val fis = holder.itemView.context.openFileInput(scan.imagePath)
-                val bitmap = BitmapFactory.decodeStream(fis)
-                holder.ivThumbnail.setImageBitmap(bitmap)
-                fis.close()
-            } catch (e: Exception) {
-                holder.ivThumbnail.setImageResource(R.drawable.ic_description)
+            val context = holder.itemView.context
+            val localFile = java.io.File(context.filesDir, scan.imagePath)
+            
+            val imageUrl = if (localFile.exists()) {
+                localFile
+            } else {
+                com.simats.varnish.network.RetrofitClient.BASE_URL + "uploads/" + scan.imagePath
             }
+
+            com.bumptech.glide.Glide.with(context)
+                .load(imageUrl)
+                .placeholder(R.drawable.ic_description)
+                .error(R.drawable.ic_description)
+                .centerCrop()
+                .into(holder.ivThumbnail)
+        } else {
+            holder.ivThumbnail.setImageResource(R.drawable.ic_description)
         }
 
         holder.cbSelect.visibility = if (isSelectionMode) View.VISIBLE else View.GONE
