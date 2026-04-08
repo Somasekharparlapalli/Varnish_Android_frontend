@@ -165,13 +165,28 @@ class ScanHistoryActivity : BaseActivity() {
         allScans = scans
         updateStats()
 
+        val viewAllBtn = findViewById<android.view.View>(R.id.tvViewAllScans)
+        val tvScansTitle = findViewById<android.widget.TextView>(R.id.tvScansTitle)
+
         val autoFilter = intent.getStringExtra("FILTER_SEVERITY")
         if (autoFilter != null) {
             val filtered = scans.filter { it.severity.lowercase() == autoFilter.lowercase() }
             setupRecyclerView(filtered)
+            viewAllBtn.visibility = android.view.View.GONE
+            tvScansTitle?.text = "${autoFilter.capitalize()} Scans"
         } else {
             val displayScans = if (showAllScans) scans else scans.take(5)
             setupRecyclerView(displayScans)
+            
+            // Update Title
+            tvScansTitle?.text = if (showAllScans) "All Scans" else "Recent Scans"
+
+            // Hide "View All" if already showing all
+            if (showAllScans) {
+                viewAllBtn.visibility = android.view.View.GONE
+            } else {
+                viewAllBtn.visibility = android.view.View.VISIBLE
+            }
         }
     }
 

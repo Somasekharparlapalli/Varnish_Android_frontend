@@ -143,9 +143,13 @@ class ScanTeethActivity : BaseActivity() {
                 var detected = false
 
                 for (label in labels) {
-
-                    if (label.text.equals("Tooth", true)) {
-                        if (label.confidence > 0.65) {
+                    val labelText = label.text.lowercase()
+                    Log.d("ScanTeeth", "Label: ${label.text}, Confidence: ${label.confidence}")
+                    
+                    // Allow strictly teeth, jaw, or mouth items using contains
+                    if (labelText.contains("tooth") || labelText.contains("teeth") || 
+                        labelText.contains("mouth") || labelText.contains("jaw")) {
+                        if (label.confidence > 0.50) {
                             detected = true
                             break
                         }

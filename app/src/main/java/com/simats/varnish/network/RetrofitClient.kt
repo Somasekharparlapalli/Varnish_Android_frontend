@@ -10,18 +10,7 @@ import java.util.concurrent.TimeUnit
 object RetrofitClient {
 
     // 🔥 USE THIS FOR EMULATOR
-    const val BASE_URL = "http://192.168.137.1" +
-            "" +
-            "" +
-            "" +
-            "" +
-            "" +
-            "" +
-            "" +
-            "" +
-            "" +
-            "" +
-            ":8000/"
+    const val BASE_URL = "http://180.235.121.253:8139/"
 
     // If using real device, replace with your machine's local IP:
     // private const val BASE_URL = "http://192.168.1.5:8001/"

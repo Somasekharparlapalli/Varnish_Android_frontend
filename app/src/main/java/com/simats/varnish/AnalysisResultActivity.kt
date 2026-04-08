@@ -411,7 +411,7 @@ class AnalysisResultActivity : BaseActivity() {
         }
 
         findViewById<com.google.android.material.button.MaterialButton>(R.id.btnSaveHistory).setOnClickListener {
-             Toast.makeText(this, "Scan saved automatically", Toast.LENGTH_SHORT).show()
+             autoSaveToHistory()
              finish()
         }
 

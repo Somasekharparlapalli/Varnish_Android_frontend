@@ -70,7 +70,7 @@ async def scan(
     gray = image.convert('L')
     edges = gray.filter(ImageFilter.FIND_EDGES)
     variance = np.var(np.array(edges))
-    if variance < 80: # Threshold for extreme blur/flat image
+    if variance < 280: # Raised threshold for strict blur/flat image
         # Return HTTP 400 for bad image
         from fastapi import HTTPException
         raise HTTPException(status_code=400, detail="Invalid Image: Extremely blurry or not a clear teeth image.")
